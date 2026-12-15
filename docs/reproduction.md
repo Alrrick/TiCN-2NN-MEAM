@@ -8,6 +8,13 @@ The instructions below run the files I have shared. Some are working versions
 from the research, so their outputs can differ from my final workbook.
 I list those differences in [the archive notes](archive-audit.md).
 
+I start each example in the repository root. In Bash, save its location
+once after setup. Keep the same terminal open.
+
+```bash
+project_root="$PWD"
+```
+
 ## Before you start
 
 For Python, use the environment set up in the README. For new simulations,
@@ -62,6 +69,7 @@ I run new cases in `runs/` so their output cannot replace the saved research
 logs. Start in the repository root and copy these files:
 
 ```bash
+cd "$project_root"
 mkdir -p runs/bulk-TiC
 cp 'Temp_Stab/A-Ti(C1.0,N0.0)/temp_code.inp' runs/bulk-TiC/
 cp 'Temp_Stab/A-Ti(C1.0,N0.0)/Ti(C1.0,N0.0)_v1.data' runs/bulk-TiC/
@@ -95,7 +103,7 @@ After the run, check the log for errors, completed stages, and the atom count.
 My inputs contain `thermo_modify lost ignore`, so the program may keep running
 if atoms are lost. Check the count yourself before accepting a result.
 
-To use several CPU processes, you need an MPI-enabled LAMMPS build and MPI:
+To run the same simulation again with several CPU processes, you need an MPI-enabled LAMMPS build and MPI:
 
 ```bash
 mpirun -np 4 lmp -in temp_code.inp
@@ -106,7 +114,22 @@ have not set it up. The old scripts named `corredor` also launch runs, but they
 have fixed process counts. I recommend the explicit commands above while
 learning. The root `corredor` launches surface and bulk cases, not elastic cases.
 
-## Analyze bulk results
+## Read the log from your new run
+
+Once the TiC run finishes, use the same terminal to analyze its last stage.
+
+```bash
+cd "$project_root"
+ticn-analyze bulk runs/bulk-TiC/temp_v1.log \
+  --block 3 --cells 8 8 8 --geometry cubic-bulk \
+  --output runs/new-tic.json
+```
+
+Open `runs/new-tic.json` and find `lattice_mean_angstrom`. This example
+includes every row in block 3. To skip early readings in that block, use
+[`--start` as shown in the Python guide](python-package.md).
+
+## Repeat my five-composition analysis
 
 The README example reads all five saved bulk logs. My script calculates the
 size of a cubic cell from each saved box volume:
@@ -161,6 +184,7 @@ the atom positions, and measure the change in stress.
 Start in the repository root:
 
 ```bash
+cd "$project_root"
 mkdir -p runs/elastic-TiC
 cp 'Elastic/A-Ti(C1.0,N0.0)/'*.elastic runs/elastic-TiC/
 cp 'Elastic/A-Ti(C1.0,N0.0)/'*.mod runs/elastic-TiC/
@@ -213,6 +237,7 @@ The crystal has exposed faces next to that space.
 Start in the repository root. This example uses the TiC (100) surface:
 
 ```bash
+cd "$project_root"
 mkdir -p runs/surface-100-TiC
 cp 'Surfaces/1k (100) Real/A-Ti(C1.0,N0.0)/temp_code.inp' runs/surface-100-TiC/
 cp 'Surfaces/1k (100) Real/A-Ti(C1.0,N0.0)/Ti(C1.0,N0.0)_surf_v1.data' runs/surface-100-TiC/
@@ -228,6 +253,7 @@ Pressure control acts along x and y, leaving the vacuum direction unchanged.
 To inspect the saved (100) logs, start at the repository root and run:
 
 ```bash
+cd "$project_root"
 cd 'Surfaces/1k (100) Real'
 MPLBACKEND=Agg python analyze_stability.py
 ```
@@ -239,7 +265,7 @@ the first two. All use `[150:-1]`. These averages do not describe only the final
 
 The surface script inherits the bulk cell-size formula, but slab volume includes
 empty space. Its reported `a` is therefore **not a physical lattice parameter**.
-I keep it as an old analysis output. The compatibility script does not calculate surface energy. The new
+I use it only to compare with earlier calculations. The compatibility script does not calculate surface energy. The
 `ticn-analyze surface-energy` command evaluates the formula below from explicit
 energy, atom-count, and area inputs; it does not infer them from the logs.
 
@@ -286,6 +312,7 @@ I recommend running this analysis in a copy because it adds text to its result
 files each time. Start in the repository root with the Python environment active:
 
 ```bash
+cd "$project_root"
 mkdir -p runs/layer-analysis
 cp -r 'Surfaces/100 Atomic Surface Analisis/TiC' runs/layer-analysis/
 cp -r 'Surfaces/100 Atomic Surface Analisis/TiN' runs/layer-analysis/
@@ -303,7 +330,7 @@ lines followed by atom type and z position in Å. The script reads file indices
 400–450 inclusive. Files ending in 451 are present but are not read.
 The original mapping from these indices to simulation times is not included.
 
-Type 1 is Ti; all other types are grouped as X. The script averages positions
+Type 1 is Ti; types 2 and 3 form the X group. The script averages positions
 across the files and calculates `abs(mean(z_Ti) - mean(z_X))` for each layer.
 To express a spacing change as a percentage, use
 `100*(d - d_bulk)/d_bulk`, where `d_bulk` is the matching bulk spacing.

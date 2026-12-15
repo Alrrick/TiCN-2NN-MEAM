@@ -37,14 +37,16 @@ Check the atom count and composition before running the simulation.
 For a random mixture, save the program and random seed used to place the atoms.
 That lets someone else create the same starting structure.
 
-I test more than one box size before relying on a result. If a larger box changes
+I recommend testing more than one box size before relying on a result. If a larger box changes
 the answer a lot, the smaller box is not yet large enough for that measurement.
 This is a **convergence check**: vary a numerical setting until the result changes
 little enough for your research goal.
 
 My bulk analysis assumes 512 cubic cells. Only use
 `a = (V/512)**(1/3)` when that geometry applies. For another number of cubic
-cells, change 512 to the correct count. For a noncubic crystal, measure the
+cells, tell the program how many cells lie along each axis. For example,
+a box with 10 cells along each axis has 1,000 cells. In the [bulk command](python-package.md),
+replace `--cells 8 8 8` with `--cells 10 10 10` for that box. For a noncubic crystal, measure the
 separate box directions instead of using one cube root.
 
 ## 3. Let the system settle before measuring
@@ -95,14 +97,15 @@ Control pressure only in directions where changing the box makes physical sense;
 shrinking the vacuum gap changes the system you meant to study.
 
 For layer rippling, export atom types and positions along the direction normal
-to the surface. Record the layer definitions and simulation times. My script
-groups type 1 as Ti and every other type as X. Change this rule if your material
+to the surface. Record the layer definitions and simulation times. My layer analysis
+groups type 1 as Ti and types 2 and 3 as X. It rejects other type numbers. Change this rule if your material
 needs different groups or separate carbon and nitrogen measurements.
 
 Check layer counts, file ranges, and reference distances too. If atoms cross a
 periodic boundary, put their positions in a consistent coordinate frame before
-averaging. Replace the old width-error formula with a suitable uncertainty
-calculation; I describe its limits in the run guide.
+averaging. I explain why the original error estimate changes with the coordinate
+origin in the [run guide](reproduction.md). For a new study, estimate uncertainty
+from independent runs or suitable blocks of time.
 
 ## 6. Leave a record others can follow
 

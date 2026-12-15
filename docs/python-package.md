@@ -1,41 +1,46 @@
-# Python analysis package
+# Choose what to analyze with Python
 
-The shared package is in `src/ticn_analysis`. The original script locations are
-small compatibility entry points. Simulation inputs, archived logs, and published
-workbooks retain their original roles.
+I use `ticn-analyze` in a terminal to choose the input, the readings to
+include and where to save the result. Complete the [README setup](../README.md)
+first. Start in the repository root with your Python environment active.
 
-## Install
+| Your goal | Command |
+| --- | --- |
+| Study one stage of a bulk run | `ticn-analyze bulk` |
+| Compare atom heights near a surface | `ticn-analyze layers` |
+| Calculate surface energy from known values | `ticn-analyze surface-energy` |
+| Repeat the original five-composition plot | `ticn-analyze legacy` |
 
-From the repository root, in an activated Python 3.10+ virtual environment:
+The first three commands save a JSON text file. The last saves a folder
+of results. If a file already exists, use a different name or add
+`--overwrite` to replace it. Use `ticn-analyze bulk --help` to see the
+options for a bulk run.
 
-```bash
-python -m pip install -c requirements-lock.txt -e '.[dev]'
-```
+## Choose rows from one bulk log
 
-`pyproject.toml` declares supported dependency ranges. `requirements-lock.txt`
-pins the runtime and development dependencies used for verification; it is a
-constraints file, used with `-c`. It does not pin the operating system, Python
-patch version, or build-isolation tools. Update it deliberately and rerun checks.
-The package wheel contains code; simulation data stays in the research repository.
-
-## Select new bulk analysis explicitly
+I use the TiC log from the README here. If you already ran that example,
+this command saves a second copy under a different name.
 
 ```bash
 ticn-analyze bulk 'Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log' \
   --block 3 --cells 8 8 8 --geometry cubic-bulk \
-  --start 150 --output runs/bulk-tic.json
+  --start 150 --output runs/selected-tic.json
 ```
 
-Block numbers are one-based. `--start`, `--stop`, and `--stride` select zero-based
-rows **within that block**, with an exclusive stop. Omitting stop includes the
-last row. The example is a selection demonstration, not an equilibration claim.
-The reader checks all blocks and rejects truncated logs rather than silently
-accepting a partial run. It supports whitespace and thermo-column reordering;
-unexpected messages inside a table fail with file/line context.
+Count the tables in the log from 1. Within each table, count rows from 0.
+Here, `--block 3 --start 150` skips the first 150 rows of the third table.
+With no `--stop`, the program includes the last row. For example, adding
+`--stop 160 --stride 2` would keep rows 150, 152, 154, 156 and 158.
+Check the temperature, pressure and energy before deciding which rows
+represent a settled crystal.
+
+The program checks every table for missing or unexpected data. It accepts
+changes in spacing and column order. If a table ends early, inspect the
+log at the location in the error message.
 
 The lattice calculation is `(volume / number_of_cells) ** (1/3)` per sample,
-followed by the mean and sample SD (`ddof=1`). `--geometry cubic-bulk` declares
-that the caller has verified cubic bulk geometry. Volume alone cannot verify
+followed by the mean and sample standard deviation (SD), a measure of spread. `--geometry cubic-bulk` declares
+that you checked that the crystal has cubic cells and fills the box. Volume alone cannot verify
 that declaration. Slabs are rejected because their volume includes vacuum.
 Energy is total potential energy in eV, not energy per atom or formation energy.
 SDs describe sample spread, not uncertainty of the mean.
@@ -47,21 +52,24 @@ ticn-analyze layers 'Surfaces/100 Atomic Surface Analisis/TiC' \
   --start 400 --stop 451 --output runs/layers-tic.json
 ```
 
-This pools z1–z4 exports 400–450. Use `--names z1 z2` to select layers or
-`--stride` to change the file increment. Atom type 1 is Ti; 2 and 3 form the
-anion group. Unknown types, nonfinite positions, and insufficient samples fail.
-Coordinates must already use a consistent periodic image; no unwrapping is done.
+For layers, `--start` and `--stop` refer to **file numbers**. The command
+reads files 400 through 450 for layers z1 through z4. It stops before 451.
+Use `--names z1 z2` for two layers or `--stride 2` for every other file.
 
-The new output gives species means, sample SDs, counts, and the absolute difference
-of means. It deliberately leaves `legacy_width_error_angstrom` null: pooled atoms
-and frames do not establish the independent samples needed for a confidence
-interval. Add `--legacy` only to recover the historical, origin-dependent formula.
-Computing a defensible uncertainty requires a separately justified treatment of
-spatial/temporal correlation and sampling, which this refactor does not infer.
+I group Ti atoms (type 1) separately from C and N atoms (types 2 and 3).
+The program checks the types, positions and sample counts. If positions
+wrap across the edge of the simulation box, correct them before averaging.
+
+Open `runs/layers-tic.json` and compare the two mean heights in each layer.
+Their absolute difference measures rippling. The report also gives counts
+and standard deviations. Nearby atoms and successive frames can move together,
+so counting each as an independent measurement could understate uncertainty.
+I leave `legacy_width_error_angstrom` empty (`null`) by default. Use `--legacy`
+only to check my old formula, whose value changes with the coordinate origin.
 
 ## Calculate surface energy
 
-This numerical example illustrates units and interface, not a research result:
+I use made-up numbers here so you can check the arithmetic by hand.
 
 ```bash
 ticn-analyze surface-energy --slab-energy -90 --atoms 10 \
@@ -69,8 +77,12 @@ ticn-analyze surface-energy --slab-energy -90 --atoms 10 \
   --output runs/surface-energy-example.json
 ```
 
-The result is `(E_slab - N*e_bulk)/(2*A)` in eV/Å² and J/m². Area is for one face.
-The required flag asserts two equivalent faces. The caller must also establish
+The slab has 10 eV more energy than the same number of bulk atoms.
+Its two faces cover 10 Å² together. Look for **1 eV/Å²** or **16.02176634 J/m²**
+in the report.
+
+The formula is `(E_slab - N*e_bulk)/(2*A)` in eV/Å² and J/m². Area is for one face.
+The required flag asserts two equivalent faces. You must also check
 matching composition, potential, temperature/reference state, and a suitable
 surface convention. Excess-species chemical-potential corrections are not implemented.
 
@@ -88,16 +100,10 @@ It preserves the historical decimal-comma `results.txt` and creates a plot plus
 `provenance.json`. Surface plots now label the length as a legacy diagnostic that
 includes vacuum. The numerical table retains the historical column names.
 
-The old scripts remain runnable from their case directories. Stability wrappers
-replace their three generated outputs, while the layer wrapper retains its
-historical append behavior. These entry points print those behaviors explicitly.
-The new CLI never appends and requires `--overwrite` to replace outputs.
-
-Optional histogram helpers live in `legacy_helpers.py`, and the old layer script
-re-exports them. Their input exports are absent from the archive, so their fitting
-methods remain historical and unvalidated. The repeated optional rippling code
-was consolidated and its anion-spread output corrected. This is an intentional
-bug fix, not a promise of byte-identical output for that helper.
+The scripts in the case folders use the same Python package.
+Running `analyze_stability.py` replaces its three output files.
+Running `analyze_surface_layers.py` adds another report to each text file.
+I use the commands above when I want to keep separate copies.
 
 ## Use the Python API
 
@@ -113,15 +119,23 @@ result = bulk_statistics(samples, cells=(8, 8, 8), geometry="cubic-bulk")
 print(result.lattice_mean_angstrom)
 ```
 
-Core functions return frozen dataclasses and have no printing, plotting, or file
-writing side effects. Parsing, calculations, file selection, reporting, and CLI
-orchestration are separate modules. Legacy behavior is isolated in `legacy.py`
-and compatibility helpers; case differences are parameters rather than copied
-analysis implementations.
+Python counts from zero, so `blocks[2]` means the third table. The printed
+value should match `lattice_mean_angstrom` in `runs/selected-tic.json`.
 
-## Validate changes
+## For contributors
+
+I keep the calculations in `src/ticn_analysis`. The functions return results
+without printing or writing files. The command reads inputs and saves reports.
+I keep the original sampling rules in `legacy.py`. The optional fits in
+`legacy_helpers.py` need files missing from the archive. I corrected the
+optional rippling helper so it reports the spread for the right atom group.
+
+Install the development tools in the active environment before running these
+checks. The last command builds a wheel, a file you can use to install the
+Python code. The simulation data stays in the repository.
 
 ```bash
+python -m pip install -c requirements-lock.txt -e '.[dev]'
 ruff check .
 ruff format --check .
 mypy

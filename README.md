@@ -1,8 +1,8 @@
 # Learn to simulate titanium carbonitride
 
-I share the code, potential files, and results from my research on titanium
-carbonitride here. My goal is to help you run the analysis, explore how atoms
-behave, and adapt the methods to your own research.
+I studied how the size of a titanium carbonitride crystal cell changes as
+carbon replaces nitrogen. In this guide, I’ll show you how to make a plot
+from five saved simulations and read the trend yourself.
 
 Titanium carbonitride contains titanium (Ti), carbon (C), and nitrogen (N).
 I write its composition as **TiCₓN₁₋ₓ**. The number `x` tells you how much of the
@@ -14,7 +14,7 @@ plots. The potential is the mathematical model that tells LAMMPS how the atoms
 interact. My model uses **2NN MEAM**, short for *second nearest neighbor modified
 embedded atom method*.
 
-## Start here: make your first plot
+## Make your first plot
 
 I suggest starting with the saved data. You can make a plot without running a
 new atom simulation or installing LAMMPS.
@@ -53,19 +53,19 @@ cd Temp_Stab
 MPLBACKEND=Agg python analyze_stability.py
 ```
 
-The script reads the saved logs for five compositions. It prints results and
+A log records what happened during a simulation. The script reads the saved logs for five compositions. It prints results and
 creates three files in `Temp_Stab`:
 
 | New file | What you get |
 | --- | --- |
 | `lattice_parameter.png` | A plot of crystal cell size against carbon content |
 | `results.txt` | The values used in the analysis |
-| `provenance.json` | Input hashes, settings, versions, and legacy limitations |
+| `provenance.json` | A record of the files, settings and software I used for the calculation |
 
 Open the PNG with an image viewer and the text file with a text editor.
 `MPLBACKEND=Agg` saves the plot without opening a plot window. If your computer
 supports plot windows, you can instead run `python analyze_stability.py`.
-Running this compatibility script again replaces these three files.
+Running this script again replaces these three files.
 
 ### 4. Read the output
 
@@ -85,15 +85,29 @@ I kept the original number format: `4,33` means `4.33`. The `err_` columns are
 **standard deviations**, which describe how much the samples vary. They do not
 measure the accuracy of the whole model.
 
-For the saved TiC bulk log, you should get `a` close to **4.3300 Å**. This is a
+For the saved TiC bulk log at 1 K, you should get `a` close to **4.3300 Å**. This is a
 check that the saved-data analysis works. I explain its sampling limits in the
 [run guide](docs/reproduction.md).
 
-## Use the analysis package
+Look at the two ends of the graph. TiN is on the left and TiC is on the
+right. The points show how the average cell size changes with carbon content.
+The bars show the spread of the samples. The line labelled “Reference” gives
+you a straight line to compare with the points.
 
-The commands above preserve the archived sampling and formulas. For new work,
-use `ticn-analyze` with explicit input paths and output locations. For example,
-from the repository root:
+## Choose which part of a simulation to study
+
+The first plot repeats my original analysis. It uses early rows from each
+log and leaves out the last 50 ps. For a new study, I use `ticn-analyze`,
+a command that lets me choose which readings to include.
+
+If you followed step 3, return from `Temp_Stab` to the repository root now.
+
+```bash
+cd ..
+```
+
+A log has separate tables for different stages of the run. I call each table
+a **thermo block**. Try selecting the third block from the TiC log.
 
 ```bash
 ticn-analyze bulk 'Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log' \
@@ -101,11 +115,15 @@ ticn-analyze bulk 'Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log' \
   --start 150 --output runs/bulk-tic.json
 ```
 
-This selects rows 150 onward from the third thermo block. It demonstrates how
-to select a window; it does not establish that the window is equilibrated.
-The JSON contains named values with units, sample counts, settings, input hashes,
-and software versions. Existing output is rejected unless `--overwrite` is given.
-With absolute input/output paths, the command works from any directory.
+This skips the first 150 rows of block 3 and keeps the rest. I chose this
+range to show how the command works. Check that the system has settled
+before using a range for research.
+
+Open `runs/bulk-tic.json` in a text editor. JSON is a text format that pairs
+names with values. Look for `lattice_mean_angstrom` and compare it with
+the TiC point on your plot. The two calculations use different parts of the
+run, so their averages can differ. To repeat the command, choose a new output
+name or add `--overwrite` to replace the previous report.
 
 See the [Python package guide](docs/python-package.md) for bulk, surface, layer,
 and legacy commands, the Python API, and development checks.
@@ -156,7 +174,7 @@ I kept the original folder names because the simulation inputs refer to them.
 
 | Message or problem | What to try |
 | --- | --- |
-| `python3: command not found` | Install Python 3, then open a new terminal. |
+| `python3: command not found` | Install Python 3.10 or newer, then open a new terminal. |
 | `No module named venv` or an `ensurepip` error | Install your system's Python venv support, then repeat step 2. |
 | `No module named numpy`, `scipy`, or `matplotlib` | Activate `.venv` and repeat the package-install command from the root. |
 | `No such file or directory` | Check your current folder with `pwd`. Run the first analysis from `Temp_Stab`. |

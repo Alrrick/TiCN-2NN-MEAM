@@ -1,27 +1,39 @@
-# Check that the analysis works
+# Check your Python results
 
-I include a small test suite so you can check the Python analysis after setting
-up the repository or changing the code. A **test** runs a known case and compares
-the result with an expected answer.
-
-Start in the repository root with the Python environment from the README active:
+I use these tests to check that Python reads the files correctly and
+repeats the saved calculations. Follow the [README setup](../README.md)
+and run this command from the repository root with the environment active.
 
 ```bash
 MPLBACKEND=Agg python -m unittest discover -s tests -v
 ```
 
-The suite checks archived behavior and independently known numerical examples.
-Install the package first; subprocess tests exercise the installed CLI from a
-temporary working directory.
+Look for `OK` at the end. If a test fails, start with the file or value
+named in its message. The tests read saved data and run small calculations.
+They cannot tell you whether the simulated material behaves like a real sample.
+
+## If you change the code
+
+I also check formatting, possible coding errors and how the code uses data
+types. Install the extra tools before running these checks.
+
+```bash
+python -m pip install -c requirements-lock.txt -e '.[dev]'
+ruff check .
+ruff format --check .
+mypy
+```
+
+## What I compare
 
 | Checks | Evidence |
 | --- | --- |
-| Archive regression | All 24 readable bulk/surface composition cases match the pre-refactor outputs; the incomplete (110) case fails explicitly. |
-| Layer regression | All eight TiC/TiN layers match the pre-refactor species statistics and explicit legacy width-error values. |
+| Saved calculations | All 24 readable bulk/surface composition cases match the pre-refactor outputs; the incomplete (110) case fails explicitly. |
+| Layer positions | All eight TiC/TiN layers match the pre-refactor species statistics and explicit legacy width-error values. |
 | Independent calculations | Hand-calculated lattice means, sample SDs, layer widths, and surface energies. |
-| Scientific invariants | Moving the coordinate origin preserves new-mode rippling and species spreads. |
+| Moving the coordinate origin | Moving the coordinate origin preserves new-mode rippling and species spreads. |
 | Input validation | Whitespace and column order, truncated/empty blocks, malformed/nonfinite values, invalid species, geometry and sampling bounds. |
-| CLI integration | Execution outside the repository, JSON provenance, output protection, plot generation, layers, and surface-energy units. |
+| Terminal commands | Execution outside the repository, JSON provenance, output protection, plot generation, layers, and surface-energy units. |
 | Bug regression | The optional rippling helper reports the anion SD in its anion field. |
 
 `tests/legacy_reference.json` was captured from the working Python scripts before
@@ -30,7 +42,7 @@ compatibility baseline, not an independent proof of physical correctness. Do not
 regenerate it simply to make a failing test pass.
 
 For developer installation and automated formatting, lint, and type checks, see
-[the package guide](python-package.md). CI runs these checks and the tests on
+[the package guide](python-package.md). GitHub automatically runs these checks and the tests on
 Python 3.10 and 3.12. The local refactor verification used Python 3.10.
 
 Passing these tests does not establish equilibration, validate the potential,

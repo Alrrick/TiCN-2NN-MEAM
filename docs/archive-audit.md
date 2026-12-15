@@ -13,6 +13,14 @@ understand what a new run can reproduce.
 My reference paper is
 [Araya-Barr et al., Computational Materials Science 231 (2024), 112615](https://doi.org/10.1016/j.commatsci.2023.112615).
 
+## Which TiC value should I expect?
+
+For the [first plot](../README.md), check for about **4.3300 Å**.
+That value comes from the saved 1 K run. Table 5 of my paper reports
+**4.326 Å** for the 300 K study. The potential settings also differ,
+so the difference between the two values cannot tell you the effect of
+temperature alone.
+
 ## How the files fit into the research
 
 In the paper, I develop the interaction model with my coauthors, then test bulk
@@ -80,7 +88,7 @@ I translated all six Python analysis scripts into English. The old
 `Surface dd analyzer.py` is now `analyze_surface_layers.py`.
 I kept the original directory and data names so file references still work.
 
-The thermo analyzers now write `results.txt` and `lattice_parameter.png`.
+The thermo analyzers now write `results.txt`, `lattice_parameter.png` and `provenance.json`.
 The layer analyzer still adds reports to `TiCresult.txt` and `TiNresult.txt`,
 with English labels. I kept numerical formulas, sample ranges, and defaults.
 
