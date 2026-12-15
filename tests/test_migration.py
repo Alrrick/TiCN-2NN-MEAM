@@ -3,6 +3,7 @@
 import hashlib
 import importlib.util
 import json
+import math
 import re
 import unittest
 from dataclasses import asdict
@@ -106,7 +107,19 @@ class CorrectedArchiveTests(unittest.TestCase):
     def test_workbook_matches_and_discrepancies_are_explicit(self):
         records = audit_workbook(ROOT, ROOT / "Tablitas de datos_3.xlsx")
         expected = json.loads((ROOT / "provenance/workbook-audit.json").read_text())
-        self.assertEqual([asdict(record) for record in records], expected["records"])
+        for record, saved in zip(records, expected["records"], strict=True):
+            with self.subTest(sheet=record.sheet, cell=record.cell):
+                # Python versions can round the last digit of a statistic differently.
+                self.assertTrue(
+                    math.isclose(
+                        record.calculated,
+                        saved["calculated"],
+                        rel_tol=1e-12,
+                        abs_tol=1e-9,
+                    ),
+                    f"{record.calculated} differs from {saved['calculated']}",
+                )
+                self.assertEqual(asdict(record), {**saved, "calculated": record.calculated})
         self.assertEqual(len(records), 224)
         self.assertEqual(sum(record.matches for record in records), 184)
         for record in records:
