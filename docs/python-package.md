@@ -94,8 +94,22 @@ MPLBACKEND=Agg ticn-analyze legacy 'Surfaces/1k (100) Real' \
   --kind surface-100 --output runs/legacy-100
 ```
 
-Use `surface-other` for the other slab folders. Legacy mode concatenates the first
-two blocks (three for surface-100), applies `[150:-1]`, and uses 8×8×8 cells.
+Select the case explicitly:
+
+| Kind | Dataset | Initial thermo blocks |
+| --- | --- | --- |
+| `bulk` | `Temp_Stab`, 300 K | 2 |
+| `bulk-1k` | `Temp_Stab_1K`, 1 K | 2 |
+| `surface-100` | (100) | 3 |
+| `surface-110` | (110) | 3 |
+| `surface-111-ti` | Ti-terminated (111) | 3 |
+| `surface-111-x` | X-terminated (111) | 2 |
+
+The old `surface-other` alias resolves only when the input folder has a recognized
+surface name. For a renamed working directory, specify its orientation explicitly.
+Known archive folder names reject incompatible kinds, avoiding mislabeled bulk
+temperatures. Legacy mode concatenates the selected initial blocks, applies
+`[150:-1]`, and uses 8×8×8 cells.
 It preserves the historical decimal-comma `results.txt` and creates a plot plus
 `provenance.json`. Surface plots now label the length as a legacy diagnostic that
 includes vacuum. The numerical table retains the historical column names.
@@ -153,3 +167,17 @@ historical mistake.
 JSON reports contain input SHA-256 hashes, paths, analysis settings, package and
 Python versions, and NumPy/SciPy/Matplotlib versions. Surface-energy inputs are
 provided as CLI values and recorded in settings rather than as source files.
+
+## Inspect workbook agreement
+
+```bash
+mkdir -p runs
+python -m ticn_analysis.workbook 'Tablitas de datos_3.xlsx' > runs/workbook-audit.json
+```
+
+The shell replaces an existing report of the same name. This reads saved spreadsheet values without changing the
+workbook or recalculating formulas. It compares 224 identifiable cells against
+bulk, surface, layer, and elastic analyses: 184 match at the declared tolerance;
+40 comparisons involving 1 K bulk references differ. The command reports both
+matches and discrepancies; a successful command is not a claim that all cells
+agree. The checked migration report is `provenance/workbook-audit.json`.

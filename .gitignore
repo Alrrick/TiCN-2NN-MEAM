@@ -3,6 +3,8 @@
 
 # Machine-specific LAMMPS executables and regenerated simulation outputs.
 lmp_mpi
+
+# Atom trajectories are kept locally after the Real_Data migration, never in Git.
 *.anim
 restart.equil
 

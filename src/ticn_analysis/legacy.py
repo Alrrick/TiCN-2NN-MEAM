@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .analysis import bulk_statistics
+from .cases import LEGACY_CASES, resolve_legacy_kind
 from .io import read_thermo
 from .models import BulkResult, ThermoBlock
 from .reporting import plot_lattice, provenance, write_json
@@ -60,9 +61,9 @@ def run_stability(
     overwrite: bool = False,
     show: bool = False,
 ) -> None:
-    if kind not in ("bulk", "surface-100", "surface-other"):
-        raise ValueError(f"unknown legacy case kind: {kind}")
-    count = 3 if kind == "surface-100" else 2
+    kind = resolve_legacy_kind(kind, directory)
+    case = LEGACY_CASES[kind]
+    count = case.block_count
     paths = [
         directory / f"{label}-Ti(C{x},N{COMPOSITIONS[::-1][i]})" / "temp_v1.log"
         for i, (label, x) in enumerate(zip("ABCDE", COMPOSITIONS, strict=True))
@@ -81,6 +82,7 @@ def run_stability(
             "mode": "legacy",
             "kind": kind,
             "block_count": count,
+            "target_temperature_kelvin": case.target_temperature_kelvin,
             "slice": [150, -1],
             "cells": [8, 8, 8],
         },
@@ -90,7 +92,7 @@ def run_stability(
         "Historical block selection and row slice; equilibration is not established.",
         "Spreads are sample standard deviations, not standard errors.",
     ]
-    if kind != "bulk":
+    if kind.startswith("surface-"):
         metadata["limitations"].append(
             "Slab length includes vacuum and is not a physical lattice parameter."
         )
@@ -104,7 +106,7 @@ def run_stability(
         [r.lattice_mean_angstrom for r in results],
         [r.lattice_sd_angstrom for r in results],
         destinations[1],
-        legacy_surface=kind != "bulk",
+        legacy_surface=kind.startswith("surface-"),
         show=show,
     )
     write_json(destinations[2], metadata, overwrite=overwrite)

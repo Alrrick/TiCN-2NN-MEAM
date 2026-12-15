@@ -10,6 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from ticn_analysis.analysis import bulk_statistics, layer_statistics, surface_energy
+from ticn_analysis.cases import LEGACY_CASES
 from ticn_analysis.io import read_coordinates, read_thermo
 from ticn_analysis.layers import analyze_layer, layer_paths
 from ticn_analysis.legacy import legacy_statistics
@@ -159,17 +160,17 @@ class ArchiveRegressionTests(unittest.TestCase):
             if not script.endswith(".py"):
                 continue
             directory = ROOT / Path(script).parent
-            count = 3 if directory.name == "1k (100) Real" else 2
+            count = next(
+                case.block_count
+                for case in LEGACY_CASES.values()
+                if ROOT / case.directory == directory
+            )
             for case, expected in cases.items():
                 path = directory / case / "temp_v1.log"
                 with self.subTest(script=script, case=case):
-                    if isinstance(expected, dict):
-                        with self.assertRaisesRegex(ValueError, "incomplete thermo block 2"):
-                            legacy_statistics(path, block_count=count)
-                    else:
-                        actual = legacy_statistics(path, block_count=count).legacy_values()
-                        for value, reference in zip(actual, expected, strict=True):
-                            self.assertAlmostEqual(value, reference, places=9)
+                    actual = legacy_statistics(path, block_count=count).legacy_values()
+                    for value, reference in zip(actual, expected, strict=True):
+                        self.assertAlmostEqual(value, reference, places=9)
 
     def test_all_archived_layers(self):
         directory = ROOT / "Surfaces/100 Atomic Surface Analisis"

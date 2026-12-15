@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ticn-analysis"
-version = "0.1.0"
+version = "0.2.0"
 description = "Explicit and reproducible analysis of archived TiCN simulations"
 readme = "README.md"
 requires-python = ">=3.10"

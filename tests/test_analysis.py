@@ -38,10 +38,15 @@ class ArchivedAnalysisTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing thermo block"):
                 bulk.data_reader(log)
 
-    def test_truncated_archived_surface_log_fails(self):
-        log = ROOT / "Surfaces" / "1k (110)" / "B-Ti(C0.75,N0.25)" / "temp_v1.log"
-        with self.assertRaisesRegex(ValueError, "incomplete thermo block 2"):
-            bulk.data_reader(log)
+    def test_truncated_synthetic_log_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory) / "truncated.log"
+            log.write_text(
+                "Step PotEng KinEng Temp Volume Press\n0 -1 0 1 8 0\n"
+                "Loop time done\nStep PotEng KinEng Temp Volume Press\n0 -1 0 1 8 0\n"
+            )
+            with self.assertRaisesRegex(ValueError, "incomplete thermo block 2"):
+                bulk.data_reader(log)
 
 
 if __name__ == "__main__":

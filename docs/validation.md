@@ -26,73 +26,46 @@ mypy
 
 ## What I compare
 
-| Checks | Evidence |
+| Check | Evidence |
 | --- | --- |
-| Saved calculations | All 24 readable bulk/surface composition cases match the pre-refactor outputs; the incomplete (110) case fails explicitly. |
-| Layer positions | All eight TiC/TiN layers match the pre-refactor species statistics and explicit legacy width-error values. |
-| Independent calculations | Hand-calculated lattice means, sample SDs, layer widths, and surface energies. |
-| Moving the coordinate origin | Moving the coordinate origin preserves new-mode rippling and species spreads. |
-| Input validation | Whitespace and column order, truncated/empty blocks, malformed/nonfinite values, invalid species, geometry and sampling bounds. |
-| Terminal commands | Execution outside the repository, JSON provenance, output protection, plot generation, layers, and surface-energy units. |
-| Bug regression | The optional rippling helper reports the anion SD in its anion field. |
+| Original calculations | All 30 stability cases across 300 K, 1 K, and four surface datasets match the corrected source scripts. |
+| Saved stability tables | Original-script calculations match all six supplied `Resultados.txt` tables exactly. |
+| Layer positions | All eight TiC/TiN layers match the corrected source script's six reported quantities. |
+| Workbook agreement | 184 of 224 comparisons match; 40 known 1 K reference discrepancies are explicitly recorded, not hidden. |
+| Elastic evidence | Four properties for each of 14 saved runs and 20 workbook averages are compared. |
+| Source integrity | Every public source file matches its migration-manifest hash; ignored files were separately verified locally before source deletion. |
+| Potential consistency | All 35 case copies agree with both corrected root potential files. |
+| LAMMPS inputs | Referenced structures and include/jump targets exist; bulk temperature declarations match their dataset. |
+| Log completeness | All 30 primary thermo logs parse completely and contain a final wall-time marker. |
+| CLI behavior | Both bulk temperatures and surface-specific block counts work; incompatible archive kind/temperature labels are rejected. |
+| Independent calculations | Hand-calculated means, sample SDs, rippling, surface energies, and translation invariance. |
+| Malformed inputs | Synthetic truncated/empty logs, invalid values/species, geometry and sampling bounds. |
 
-`tests/legacy_reference.json` was captured from the working Python scripts before
-the package refactor, using the supplied logs and coordinate exports. It is a
-compatibility baseline, not an independent proof of physical correctness. Do not
-regenerate it simply to make a failing test pass.
+I ran the original scripts in temporary folders to create the expected
+values in `tests/legacy_reference.json`. I intercepted the final `exit()`
+call and kept the original inputs and workbook intact. The files ending
+in `.py.txt` preserve those scripts. I record the comparisons and file
+checksums in `provenance/reference-generation.json`.
 
-For developer installation and automated formatting, lint, and type checks, see
-[the package guide](python-package.md). GitHub automatically runs these checks and the tests on
-Python 3.10 and 3.12. The local refactor verification used Python 3.10.
+A passing test can confirm that the program found the same **40 differences**
+in the workbook. Those cells contain 1 K bulk references. See the
+[workbook comparison](archive-audit.md) before interpreting surface energies.
+I used artificial examples of unfinished logs to test error handling because
+all 30 saved logs are complete.
 
-Passing these tests does not establish equilibration, validate the potential,
-or reproduce every published table. Molecular dynamics was not rerun.
+I checked the transfer of the files without launching new LAMMPS runs.
+The tests cannot verify every spreadsheet formula or establish that each
+simulation had settled. GitHub runs the checks and builds the package on
+Python 3.10 and 3.12. The local transfer checks used Python 3.10 with the
+versions in `requirements-lock.txt`.
 
-## How I checked the English translation
-
-During preparation on 2026-11-05, I compared the original and translated scripts
-in temporary folders. I used the same saved inputs for both versions and kept
-the research output files unchanged.
-
-| Analysis | Result of the comparison |
-| --- | --- |
-| Bulk crystal | Same numerical output |
-| (100) surface logs | Same numerical output |
-| (111) Ti surface logs | Same numerical output |
-| (111) X surface logs | Same numerical output |
-| TiC and TiN surface layers | Same numerical values, with English field labels |
-| (110) surface logs | The original crashes on the incomplete case; the translated version explains which block is unfinished. |
-
-I also checked that the original numerical constants were unchanged and that
-Python could parse every script. Importing the bulk script does not start a run.
-A missing data header now produces an error instead of an endless search.
-
-I used NumPy 2.2.6, SciPy 1.15.3, and Matplotlib 3.10.3 for these checks with
-Python 3. These are the versions used to check the translation. I do not have a
-record of the exact Python package versions used in the original research.
-
-## What I have not tested here
-
-I did not rerun the molecular dynamics or elastic simulations during this check.
-LAMMPS was not available on the command path in that environment. I also did not
-run optional layer-analysis helpers that need missing input exports.
-
-I kept the original averaging windows and formulas. Matching the old output
-therefore confirms the translation, but it does not resolve those methods'
-limits. I explain them in the [run guide](reproduction.md) and list differences
-from the final results in the [archive notes](archive-audit.md).
-
-## Check the files shared through Git
-
-I verified that the public repository includes the workbook and both root-level
-potential files. It excludes the article PDF, `.anim` trajectories, and compiled
-LAMMPS programs. From the repository root, you can inspect the local rules with:
+## Check ignored files
 
 ```bash
-git check-ignore -v paper1.pdf
-git ls-files '*.pdf' '*.PDF' '*.anim' '**/lmp_mpi'
+git check-ignore 'Temp_Stab/A-Ti(C1.0,N0.0)/TiCN.anim'
+git ls-files '*.anim' '**/lmp_mpi' '**/restart.equil'
 ```
 
-The first command should show the PDF ignore rule, even if you do not have the
-PDF locally. The second should print nothing. I use `.gitignore` to keep these
-files out of new commits; it does not erase a file from existing Git history.
+The first command should identify the ignored local trajectory. The second should
+print nothing. `.gitignore` affects new additions; it does not untrack files that
+were already committed.

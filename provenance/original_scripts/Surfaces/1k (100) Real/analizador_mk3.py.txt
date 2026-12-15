@@ -1,0 +1,214 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import statistics as stats
+from scipy.optimize import curve_fit
+import datetime
+
+def data_reader(archive_name, curve_number = 4):
+    #Esta funcion lee un solo archivo#
+    data_start_text = "Step         PotEng         KinEng          Temp          Volume         Press"
+    divisor = "  "
+    endin = "Loop"
+    ## Listas personalizadas
+    steps = []
+    pots  = []
+    temps = []
+    vols  = []
+    press = []
+    ##
+    current_number = 1   
+    data_matrix = []
+    
+    current_data = []
+    #print("Reading:", archive_name, "Started!\n", "-"*10)
+    with open(archive_name, "r") as dat: 
+          
+        while current_number <  curve_number:
+            #Se busca el inicio de datos:
+            l = dat.readline().strip()
+            while data_start_text not in l :
+                l = dat.readline().strip()
+
+            l = dat.readline().strip()
+     
+            #Se guardan los datos
+            
+            while endin not in l:
+                print(l)
+                li = l.replace(",", ".").split(divisor)
+                aux = []
+                for i in range(len(li)):
+                    if li[i].strip() != "":
+                        aux.append(float(li[i].strip()))
+
+                current_data.append(aux.copy())
+                steps.append(aux[0])
+                pots.append(aux[1])
+                temps.append(aux[3])
+                vols.append( aux[4])
+                press.append(aux[5])
+
+                l = dat.readline().strip()
+        #Al estar listos, se guardan en la matriz de datos
+            data_matrix += current_data.copy()
+            current_data = []
+            current_number += 1
+
+    #print("Done!\n", "-"*10)
+    return data_matrix, steps, temps, vols, press, pots
+ 
+def folder_analizer(folder_name, archive_name):
+    #Analiza la carpeta correspondiente a un x:
+    n = 1
+    nf = 1
+
+    xses = []
+    volses  = []
+    preses  = []
+    tempses = []
+    potses  = []
+    while n <= nf:
+        #print(archive_name +  f"{n}.log" + " leyendo")
+        matrix,steps,temps,vols,press,pots = data_reader(folder_name + "/" + archive_name + f"{n}.log")
+        #print(archive_name +  f"{n}.log" +  " leido\n")
+        xses = steps
+        volses.append(vols) 
+        preses.append(press) 
+        tempses.append(temps)
+        potses.append(pots)
+        n += 1
+   
+
+    #plt.figure()
+    #plt.rcParams.update({'font.size': 12})
+    #ax = plt.subplot(111)
+
+    #plt.plot(cs, p1s, 'o', color="darkviolet", label= 'Peaks at 609 nm', lw=1, ms=3)
+    #plt.plot(cs, p2s, 's', color="limegreen", label= 'Peaks at 665 nm', lw=1, ms=3)
+    st = 150
+    ed = -1
+    #plt.plot(xses[st:ed], volses[0][st:ed], '-', label= '1', lw=1, ms=3)
+    #plt.plot(xses[st:ed], volses[1][st:ed], '-', label= '2', lw=1, ms=3)
+    #plt.plot(xses[st:ed], volses[2][st:ed], '-', label= '3', lw=1, ms=3)
+    #plt.plot(xses[st:ed], volses[3][st:ed], '-', label= '4', lw=1, ms=3)
+    
+    auxs = [(np.asarray(volses[0][st:ed]) /(8*8*8))**(1/3)]#, 
+           #(stats.mean(volses[1][st:ed])/(8*8*8))**(1/3),
+           #(stats.mean(volses[2][st:ed])/(8*8*8))**(1/3),
+           #(stats.mean(volses[3][st:ed])/(8*8*8))**(1/3)]
+
+    aux = [stats.mean(auxs[0])]#, 
+           #(stats.mean(volses[1][st:ed])/(8*8*8))**(1/3),
+           #(stats.mean(volses[2][st:ed])/(8*8*8))**(1/3),
+           #(stats.mean(volses[3][st:ed])/(8*8*8))**(1/3)]
+    
+    aux_er = [stats.stdev(auxs[0])]#, 
+           #(stats.stdev(volses[1][st:ed])/(8*8*8))**(1/3),
+           #(stats.stdev(volses[2][st:ed])/(8*8*8))**(1/3),
+           #(stats.stdev(volses[3][st:ed])/(8*8*8))**(1/3)]
+    
+    av_a = stats.mean(aux)
+    err_a = stats.mean(aux_er)
+    pre = stats.mean(preses[0][st:ed])
+    
+    
+    aux_pot = [(stats.mean(potses[0][st:ed]))]
+    aux_pot_err = [stats.stdev(potses[0][st:ed])]
+    
+    pot =  stats.mean(aux_pot)
+    err_pot = stats.mean(aux_pot_err)
+    
+    print(folder_name, "\n  a :", av_a, err_a, "\n pot:", pot, err_pot)
+    #plt.xlabel('Steps', fontsize=13, fontweight='bold')
+    #plt.ylabel('Volume', fontsize=13, fontweight='bold')
+    #plt.legend(bbox_to_anchor=(1.03, 0.8), loc='upper left')
+    #plt.legend(loc='upper left')
+    #plt.title("", fontsize=13, fontweight='bold')
+
+    #ax.spines['right'].set_visible(False)
+    #ax.spines['top'].set_visible(False)
+    #ax.yaxis.set_ticks_position('left')
+    #ax.xaxis.set_ticks_position('bottom')
+
+    #plt.savefig("calibracion.png", bbox_inches="tight")
+    #plt.show()
+
+    return av_a, err_a, pot, err_pot
+
+def a_ecuation(x):
+    return 0.0857 * x + 4.2417
+
+def lineal(x, m, n):
+    return m * x + n
+
+def stab_analiser():
+    
+    nom = "temp_v"
+    lts = ["A", "B", "C", "D", "E"]
+    xses = ["1.0", "0.75", "0.5", "0.25", "0.0"]
+ 
+    xs = []
+    ases     = []
+    er_as    = []
+    pots     = [] 
+    err_pots = []
+    
+    ref = []  
+  
+    for i in range(5):
+        a, er_a, pot, err_pot = folder_analizer(f"{lts[i]}-Ti(C{xses[i]},N{xses[::-1][i]})", nom)
+        xs.append(float(xses[i]))
+        ases.append(a)
+        er_as.append(er_a)
+        pots.append(pot)
+        err_pots.append(err_pot)
+        ref.append(a_ecuation(float(xses[i])))
+    
+    with open("Resultados.txt", "w") as dat:
+        dat.write("x a err_a en_pot err_en_pot\n")
+        
+        for i in range(len(xs)):
+            s = str(xs[i]) + " " + str(ases[i]) + " " + str(er_as[i])
+            s += " " + str(pots[i]) + " " + str(err_pots[i])
+            dat.write(s.replace(".", ",") + "\n")
+    
+    xs =  np.asarray(xs)
+    ases = np.asarray(ases)
+      
+    param1, covariance1 = curve_fit(lineal, xs, ases)
+
+    #print(param1[0], 100* (param1[0] - 0.0857)/0.0857)
+   
+    plt.figure()
+    plt.rcParams.update({'font.size': 12})
+    ax = plt.subplot(111)
+
+    #plt.plot(cs, p1s, 'o', color="darkviolet", label= 'Peaks at 609 nm', lw=1, ms=3)
+    #plt.plot(cs, p2s, 's', color="limegreen", label= 'Peaks at 665 nm', lw=1, ms=3)
+    st = 500
+    ed = -1
+    plt.errorbar(xs, ases, yerr=er_as, fmt="o", label= 'Simulated', lw=1, ms=3)
+    plt.plot(xs, ref, '-', label= 'Reference', lw=1, ms=3)
+    
+    plt.xlabel('x', fontsize=13, fontweight='bold')
+    plt.ylabel('a (Å)', fontsize=13, fontweight='bold')
+    plt.legend(bbox_to_anchor=(1.03, 0.8), loc='upper left')
+    plt.legend(loc='upper left')
+    plt.title("Parametro de red", fontsize=13, fontweight='bold')
+
+    ax.spines['right'].set_visible(False)
+    ax.spines['top'].set_visible(False)
+    ax.yaxis.set_ticks_position('left')
+    ax.xaxis.set_ticks_position('bottom')
+
+    plt.savefig("param_red.png", bbox_inches="tight")
+    plt.show()
+################################################
+
+stab_analiser()
+
+
+################################################
+
+exit()
+

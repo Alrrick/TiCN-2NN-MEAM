@@ -1,7 +1,7 @@
 
 label loop
 variable i loop 1
-variable Temper equal 1.0 
+variable Temper equal 300.0 
 
 log temp_v${i}.log
 

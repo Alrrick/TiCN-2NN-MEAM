@@ -1,0 +1,13 @@
+{
+  "base_commit": "b24ae8134234eef723c87bf1f803f7932cc6a791",
+  "source_files_verified": 800,
+  "source_bytes_verified": 8901996855,
+  "source_destination_backup_sha256_match": true,
+  "ignored_local_files_retained": 65,
+  "anim_files_retained": 30,
+  "external_backup_relative_to_repository": "../migration-backups/real-data-20261106-011324",
+  "previous_local_datasets_in_backup": "previous/",
+  "source_directory_removed": true,
+  "workbook_preserved_sha256": "e9dc9a02bb4156cb94186e0a95296289d0699d7db78aa4d7a1a0270bfdaa8930",
+  "new_commits_created": false
+}

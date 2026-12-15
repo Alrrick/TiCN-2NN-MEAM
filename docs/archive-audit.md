@@ -1,115 +1,118 @@
-# What I share, and what is still missing
+# Compare my workbook with the saved simulations
 
-I share this archive so you can learn from my research and run the saved
-workflows. My final published results are in
-**`Tablitas de datos BulkCorrected.xlsx`**. The potential files I share are
-**`TiCN.meam` and `library.meam`** in the repository root.
+I checked 224 cells in `Tablitas de datos_3.xlsx`. The saved calculations
+match 184 of them, including all 40 slab energy values I checked.
+The other 40 cells use bulk values that differ from my 1 K analysis.
 
-I also keep earlier inputs, logs, and calculations. A **log** is the text record
-of a program's run. Some logs and settings differ from the final results.
-This page explains those differences so you can choose the right files and
-understand what a new run can reproduce.
+This matters because I subtract the bulk energy when I calculate surface
+energy. Even if you start with the same slab energy, changing the bulk
+reference changes the answer. I kept the original workbook so you can
+trace that difference. The [run guide](reproduction.md) explains the formula.
 
-My reference paper is
-[Araya-Barr et al., Computational Materials Science 231 (2024), 112615](https://doi.org/10.1016/j.commatsci.2023.112615).
+## What the corrected data resolves
 
-## Which TiC value should I expect?
+- All 35 case copies of each potential agree with the root copies. Ti–C uses
+  `re(1,2)=2.161`, `alpha(1,2)=4.61286`; Ti–N uses `re(1,3)=2.1169`,
+  `alpha(1,3)=4.87483`.
+- The 300 K TiC lattice parameter is 4.326168595921822 Å using the supplied script's
+  selection. The separate 1 K value is 4.3220124949923715 Å.
+- The saved TiC elastic bulk modulus is 258.996497097906 GPa.
+- All 30 primary thermal logs are complete: ten bulk logs have three blocks each,
+  and twenty surface logs have four blocks each. This includes the formerly
+  incomplete (110) composition with x=0.75.
+- Corrected (100), (110), and Ti-terminated (111) scripts select three initial
+  blocks; X-terminated (111) and both bulk scripts select two. All retain
+  `[150:-1]`. Original-script outputs match all six saved stability tables exactly.
 
-For the [first plot](../README.md), check for about **4.3300 Å**.
-That value comes from the saved 1 K run. Table 5 of my paper reports
-**4.326 Å** for the 300 K study. The potential settings also differ,
-so the difference between the two values cannot tell you the effect of
-temperature alone.
+## Workbook comparisons
 
-## How the files fit into the research
+`Tablitas de datos_3.xlsx` is the supplied research record, not a freshly generated
+spreadsheet. Its bytes, formulas, formatting, and cached values are preserved.
+The read-only audit compares identifiable cells against the corrected data:
 
-In the paper, I develop the interaction model with my coauthors, then test bulk
-crystals and surfaces. Part of that work uses **density functional theory
-(DFT)**, a method for calculating material properties from their electrons.
-Those calculations help set the parameters of the faster atom-based model.
-
-This repository contains the later LAMMPS calculations and some of the analysis.
-It does not contain every stage of model fitting. I keep the saved structures
-so you can run them without the original structure-building programs.
-
-## Differences to keep in mind
-
-I checked the article, inputs, logs, potential files, structure headers, layer
-data, and workbook during repository preparation on 2026-11-05. I did not rerun
-the LAMMPS simulations or examine every frame of the large atom trajectories.
-
-| What I checked | What is in the archive | What to keep in mind |
-| --- | --- | --- |
-| Bulk temperature | All five `Temp_Stab` inputs use 1 K | Paper Section 4.2 describes 300 K. |
-| Pressure | Bulk and surface inputs target 0 bar | The paper describes 1 bar. |
-| Surface run stages | 20 ps heating, 20 ps cooling, 5 ps hold | Section 4.3 also describes an earlier 100 ps stage. That full sequence is not in these inputs. |
-| Ti–C potential settings | `re(1,2)=2.165`; `alpha(1,2)=4.47129` | Table 2 lists 2.161 and 4.61286. |
-| Ti–N potential settings | `re(1,3)=2.121`; `alpha(1,3)=4.889` | Table 2 lists 2.1169 and 4.87483. |
-| TiC bulk modulus | The saved elastic v1 log gives about 242 GPa | Table 6 gives 259 GPa. |
-| TiC lattice parameter | `Temp_Stab/Resultados.txt` gives about 4.3300 Å | Table 5 gives 4.326 Å. |
-| (110) case with `x=0.75` | The log ends at step 300 during heating | It is incomplete and cannot give a final average. |
-| Python sample selection | The scripts use early parts of the logs | They do not select only the final settled stage. |
-| Surface `a` output | The calculation includes empty space in the box | This value is not the crystal's physical lattice parameter. |
-| Workbook and logs | Some values differ | The workbook is my final-results source; the saved logs do not rebuild all its values. |
-
-In the parameter files, `re` sets a reference distance and `alpha` helps set the
-shape of the energy curve. I leave their values unchanged in this release.
-All 31 original copies of each potential file match, and the root copies match
-them too. I do not have a different parameter set hidden in another case folder.
-
-Before claiming that a new run recreates every final result, I need to resolve
-these differences and check the calculation from input to workbook. Changing
-only a few numbers to match a printed table would not establish that link.
-The paper's energy signs and unit labels also need care when comparing values.
-
-I keep `A-Ti(C1.0,N0.0) Bad` in the (100) folder as part of the working archive.
-Its rejection reason is not recorded. The analysis script does not select it.
-
-## Steps I cannot yet rebuild from this archive alone
-
-| Missing part | Why it matters |
+| Worksheet and checked values | Matching comparisons |
 | --- | --- |
-| VASP inputs, outputs, and energy–volume fits | These support the DFT work used to build the C–N model. |
-| The fitting program and its full history | These show how the potential parameters were selected. |
-| A checked path from every input to the final workbook | This is needed to reproduce all final values automatically. |
-| Structure-building scripts and substitution seeds | These would recreate the starting atom arrangements from scratch. |
-| Complete reference-material and defect calculations | These support formation energies and the checks in Table 4. |
-| The full surface preparation and layer-export process | These would show how each saved layer file relates to the simulation. |
-| Scripts that rebuild every final table and figure | Some analysis choices still live in the workbook. |
+| `bulk a 300k`, P4:S8: lattice/energy means and SDs | 20 / 20 |
+| `Datos Elásticos`: 14 saved runs × four properties, plus 20 averages / 100 | 76 / 76 |
+| `SupAnalys`: four layers for TiC and TiN, six values per layer | 48 / 48 |
+| `Energias Superficiales`: initial and analyzed slab energies | 40 / 40 |
+| `Energias Superficiales`: 1 K bulk statistics and per-atom references | 0 / 40 |
 
-A **seed** is a number used to repeat a random calculation. The supplied atom
-structures can still be used directly even though their building scripts and
-seeds are missing.
+The comparison tolerance is `rel_tol=1e-12`, `abs_tol=1e-9` in each field's units.
+The full 224-cell report, including source paths and numerical differences, is
+`provenance/workbook-audit.json`. After the [README setup](../README.md), run this from the repository root to print the comparison.
 
-## Changes I made for sharing
+```bash
+python -m ticn_analysis.workbook 'Tablitas de datos_3.xlsx'
+```
 
-I translated all six Python analysis scripts into English. The old
-`analizador_mk3.py` files are now `analyze_stability.py`.
-`Surface dd analyzer.py` is now `analyze_surface_layers.py`.
-I kept the original directory and data names so file references still work.
+The 40 mismatches are the 20 cells C4:F8 and the 20 per-atom bulk-reference cells
+in column C of the four surface tables. For example, the workbook's C4 is
+4.33001212851968 Å, while the supplied 1 K TiC analysis gives 4.3220124949923715 Å.
+For x=0.5, E6 contains -27646.9193031161 eV, while the supplied 1 K analysis gives
+-27630.40157223796 eV. These differences are retained and documented; substituting
+new references would change the published-record surface energies.
 
-The thermo analyzers now write `results.txt`, `lattice_parameter.png` and `provenance.json`.
-The layer analyzer still adds reports to `TiCresult.txt` and `TiNresult.txt`,
-with English labels. I kept numerical formulas, sample ranges, and defaults.
+Other inherited workbook content also needs care:
 
-I also made the scripts safe to import without starting an analysis and added
-clear errors for missing or unfinished log sections. I removed a (100) debug
-print that displayed every data row. The checks in my
-[validation guide](validation.md) show that complete inputs give the same
-numerical results as before translation.
+- `bulk a 300k` still contains “A 1K” labels and older values in C39:D43; its
+  P4:S8 table matches the 300 K logs.
+- `Datos Elásticos` keeps older comparison values in D32:D55 alongside the
+  corrected main table.
+- Surface-energy conversion formulas use `4.155/0.259`; the Python CLI uses
+  16.02176634 J/m² per eV/Å². They are not numerically identical.
+- Cached values are inspected, not recalculated. This audit does not prove every
+  spreadsheet formula or every published table correct.
 
-## Files I leave out of Git
+## Scientific limits still present
 
-My original working folder was about 7 GB. Most of that space held atom
-trajectories and repeated copies of a compiled LAMMPS program. I keep about
-17 MB of code, structures, logs, layer data, and results in the public repository.
+Bulk and surface inputs target 0 bar. Surface inputs retain their supplied
+20 ps heating, 20 ps cooling, and 5 ps hold stages. The historical Python selection
+includes early stages rather than exclusively the final production stage.
+Slab volume includes vacuum, so the historical surface `a` is a diagnostic length,
+not a physical lattice parameter. Pooled layer SDs are not confidence intervals,
+and the historical width-error expression depends on the coordinate origin.
 
-My `.gitignore` excludes PDFs, `lmp_mpi` programs, `.anim` trajectories,
-`restart.equil`, Python environments and caches, new thermo-analysis outputs,
-and the `runs/` folder. This keeps new experiments separate from the saved
-research files. The ignored files can still exist on your computer.
+The archive does not contain the full potential-fitting history, all DFT and
+reference-material runs, structure-generation seeds, or a complete explanation
+of the layer-export timeline. I have not rerun the full study.
 
-I checked the public repository to confirm that the workbook and both potential
-files are included, and that PDFs, trajectories, and compiled programs are not.
-I have not selected a reuse license. I keep the existing credits for work adapted
-from other sources.
+## Local files and Git
+
+Trajectories (`*.anim`), compiled `lmp_mpi` programs, and `restart.equil` files
+are retained locally at their mapped case paths and excluded from Git. PDFs,
+Python caches/environments, generated reports, and `runs/` remain ignored.
+Public clones need the tracked logs and coordinate exports for analysis; they
+do not need the trajectories or executables. No reuse license has been selected.
+Existing attribution in adapted LAMMPS files is preserved.
+
+## How I organized the files
+
+I moved my corrected research files from `Real_Data` on 2026-11-06.
+The earlier files remain in Git commit `b24ae81` and a local backup.
+
+| Supplied source | Active destination | Meaning |
+| --- | --- | --- |
+| `Temp_Stab_3` | `Temp_Stab` | Bulk at 300 K |
+| `Temp_Stab_3_1K` | `Temp_Stab_1K` | Bulk at 1 K |
+| `Elastic_3` | `Elastic` | Static elastic calculations, with 14 saved versioned logs |
+| `Surfaces_3` | `Surfaces` | Four slab orientations/terminations and layer exports |
+| `Tablitas de datos_3.xlsx` | Root workbook with the same name | Original corrected workbook, unchanged |
+
+The source contains 800 files totaling 8,901,996,855 bytes. Each has a destination
+and SHA-256 hash in `provenance/migration-manifest.json`. All seven original Python
+scripts are preserved byte-for-byte under `provenance/original_scripts` with
+`.py.txt` extensions. The installed package implements their numerical selections
+without restoring duplicated analysis code. The extension identifies source
+provenance rather than a second maintained implementation.
+
+The old `Tablitas de datos BulkCorrected.xlsx` has been retired from the active
+layout. The root copy of `Tablitas de datos_3.xlsx` was already identical to the
+source copy, so the migration preserved it without resaving it. The rejected
+`Surfaces/1k (100) Real/A-Ti(C1.0,N0.0) Bad` case is absent from the corrected
+source and was removed from the active tree; its files remain in the previous
+dataset backup and Git history.
+
+`provenance/migration-completion.json` records final three-way checksum
+verification, source-folder deletion, and the external backup location. The
+backup contains both the full corrected source and the previous local datasets.

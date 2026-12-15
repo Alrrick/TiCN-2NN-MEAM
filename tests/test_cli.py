@@ -78,19 +78,49 @@ class CliTests(unittest.TestCase):
 
     def test_incomplete_legacy_case_writes_no_partial_reports(self):
         with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "inputs"
+            case = source / "A-Ti(C1.0,N0.0)"
+            case.mkdir(parents=True)
+            (case / "temp_v1.log").write_text(
+                "Step PotEng KinEng Temp Volume Press\n0 -1 0 1 8 0\n"
+            )
             output = Path(directory) / "reports"
+            run = self.run_cli(directory, "legacy", source, "--kind", "bulk", "--output", output)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn("incomplete thermo block 1", run.stderr)
+            self.assertFalse(output.exists())
+
+    def test_corrected_surface_and_both_bulk_temperatures(self):
+        for dataset, kind, count, temperature in (
+            ("Surfaces/1k (110)", "surface-110", 3, 1),
+            ("Surfaces/1k (111) Ti", "surface-111-ti", 3, 1),
+            ("Surfaces/1k (111) X", "surface-111-x", 2, 1),
+            ("Temp_Stab", "bulk", 2, 300),
+            ("Temp_Stab_1K", "bulk-1k", 2, 1),
+        ):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "reports"
+                run = self.run_cli(
+                    directory, "legacy", ROOT / dataset, "--kind", kind, "--output", output
+                )
+                self.assertEqual(run.returncode, 0, run.stderr)
+                settings = json.loads((output / "provenance.json").read_text())["settings"]
+                self.assertEqual(settings["block_count"], count)
+                self.assertEqual(settings["target_temperature_kelvin"], temperature)
+
+    def test_bulk_temperature_mislabel_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
             run = self.run_cli(
                 directory,
                 "legacy",
-                ROOT / "Surfaces/1k (110)",
+                ROOT / "Temp_Stab_1K",
                 "--kind",
-                "surface-other",
+                "bulk",
                 "--output",
-                output,
+                Path(directory) / "reports",
             )
             self.assertEqual(run.returncode, 2)
-            self.assertIn("incomplete thermo block 2", run.stderr)
-            self.assertFalse(output.exists())
+            self.assertIn("requires --kind bulk-1k", run.stderr)
 
     def test_invalid_selection_produces_no_output(self):
         with tempfile.TemporaryDirectory() as directory:

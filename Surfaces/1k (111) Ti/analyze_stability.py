@@ -17,17 +17,17 @@ from ticn_analysis.legacy import data_reader as _data_reader  # noqa: E402
 from ticn_analysis.legacy import run_stability  # noqa: E402
 
 
-def data_reader(archive_name, curve_number=3):
+def data_reader(archive_name, curve_number=4):
     return _data_reader(archive_name, curve_number)
 
 
 def analyze_folder(folder_name, archive_name):
-    return _analyze_folder(folder_name, archive_name, block_count=2)
+    return _analyze_folder(folder_name, archive_name, block_count=3)
 
 
 def analyze_stability():
     print("Legacy analysis: historical sampling and formulas; existing outputs are replaced.")
-    run_stability(Path.cwd(), Path.cwd(), kind="surface-other", overwrite=True, show=True)
+    run_stability(Path.cwd(), Path.cwd(), kind="surface-111-ti", overwrite=True, show=True)
 
 
 if __name__ == "__main__":

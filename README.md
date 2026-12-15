@@ -85,7 +85,7 @@ I kept the original number format: `4,33` means `4.33`. The `err_` columns are
 **standard deviations**, which describe how much the samples vary. They do not
 measure the accuracy of the whole model.
 
-For the saved TiC bulk log at 1 K, you should get `a` close to **4.3300 Å**. This is a
+For the saved TiC bulk log at 300 K, you should get `a` close to **4.32617 Å**. This is a
 check that the saved-data analysis works. I explain its sampling limits in the
 [run guide](docs/reproduction.md).
 
@@ -130,13 +130,18 @@ and legacy commands, the Python API, and development checks.
 
 ## Find my final results and potential files
 
-My final published results are in **`Tablitas de datos BulkCorrected.xlsx`**.
+The corrected source workbook is **`Tablitas de datos_3.xlsx`**. I preserve it
+exactly as supplied; some cells still contain older values or labels, documented
+in the [workbook audit](docs/archive-audit.md).
 You can open this workbook with Excel or LibreOffice Calc. I share the potential
 in **`TiCN.meam` and `library.meam`**, both in the repository root. Use them
 together. Copies inside the case folders keep the original inputs working.
 
-I also include working inputs and logs from the research. Some differ from the
-paper and final workbook. I have not verified a single command sequence that
+I keep the 300 K bulk runs in `Temp_Stab` and the 1 K runs in `Temp_Stab_1K`.
+The workbook’s slab energies agree with the saved results. Its 1 K bulk
+references differ, which affects the surface energies you calculate.
+
+I have not verified a single command sequence that
 recreates every published table. See [what the archive contains and what is
 missing](docs/archive-audit.md) before comparing a new run with my final results.
 
@@ -154,10 +159,11 @@ missing](docs/archive-audit.md) before comparing a new run with my final results
 
 | Folder or file | What I keep there |
 | --- | --- |
-| `Temp_Stab/` | Bulk crystal simulations and the first-plot example |
+| `Temp_Stab/` | Bulk crystal simulations at 300 K and the first-plot example |
+| `Temp_Stab_1K/` | Separate bulk crystal simulations at 1 K |
 | `Elastic/` | Calculations of how the crystal responds to stretching and shear |
 | `Surfaces/1k (100) Real/` | Slabs with a (100) surface |
-| `Surfaces/1k (110)/` | Slabs with a (110) surface; one saved log is incomplete |
+| `Surfaces/1k (110)/` | Slabs with a (110) surface; corrected logs are complete |
 | `Surfaces/1k (111) Ti/` | (111) slabs with titanium on the outer surface |
 | `Surfaces/1k (111) X/` | (111) slabs with carbon or nitrogen on the outer surface |
 | `Surfaces/100 Atomic Surface Analisis/` | Positions of atoms in surface layers |
@@ -179,7 +185,7 @@ I kept the original folder names because the simulation inputs refer to them.
 | `No module named numpy`, `scipy`, or `matplotlib` | Activate `.venv` and repeat the package-install command from the root. |
 | `No such file or directory` | Check your current folder with `pwd`. Run the first analysis from `Temp_Stab`. |
 | No plot window appears | With `MPLBACKEND=Agg`, open the saved PNG yourself. |
-| `incomplete thermo block 2` in the (110) analysis | That saved case is unfinished. I explain how to handle it in the run guide. |
+| `incomplete thermo block` | The supplied corrected logs pass completeness checks; inspect any new or edited input log for truncation. |
 
 When you open a new terminal, return to the repository root and run
 `source .venv/bin/activate` before using the Python scripts.

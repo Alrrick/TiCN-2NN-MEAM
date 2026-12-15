@@ -1,0 +1,1802 @@
+{
+  "workbook_sha256": "e9dc9a02bb4156cb94186e0a95296289d0699d7db78aa4d7a1a0270bfdaa8930",
+  "method": "Compare cached cells; no workbook writes or formula recalculation",
+  "relative_tolerance": 1e-12,
+  "absolute_tolerance": 1e-09,
+  "comparisons": 224,
+  "matches": 184,
+  "records": [
+    {
+      "sheet": "bulk a 300k",
+      "cell": "P4",
+      "source": "Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": 4.326168595921822,
+      "cached": 4.32616859592182,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "Q4",
+      "source": "Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": 0.0007845369816560031,
+      "cached": 0.000784536981656003,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "R4",
+      "source": "Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -28096.70936260623,
+      "cached": -28096.7093626062,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "S4",
+      "source": "Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": 2.0617602830431205,
+      "cached": 2.06176028304312,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C4",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": 4.3220124949923715,
+      "cached": 4.33001212851968,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "D4",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": 5.0332596620522075e-05,
+      "cached": 5.49690670135513e-05,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "E4",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -28261.87328328612,
+      "cached": -28261.8710991501,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F4",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": 0.02013489108914361,
+      "cached": 0.0198872910640283,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C15",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -6.8998714070522755,
+      "cached": -6.89987087381595,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C36",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -6.8998714070522755,
+      "cached": -6.89987087381595,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C57",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -6.8998714070522755,
+      "cached": -6.89987087381595,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C78",
+      "source": "Temp_Stab_1K/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -6.8998714070522755,
+      "cached": -6.89987087381595,
+      "matches": false
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "P5",
+      "source": "Temp_Stab/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": 4.307622649361219,
+      "cached": 4.30762264936122,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "Q5",
+      "source": "Temp_Stab/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": 0.0008937699169807813,
+      "cached": 0.000893769916980781,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "R5",
+      "source": "Temp_Stab/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -27735.646923512748,
+      "cached": -27735.6469235127,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "S5",
+      "source": "Temp_Stab/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": 2.0084654582477244,
+      "cached": 2.00846545824772,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C5",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": 4.300559737771124,
+      "cached": 4.3079488623777,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "D5",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": 5.0531481511153095e-05,
+      "cached": 5.16150077273812e-05,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "E5",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -27898.363628895186,
+      "cached": -27909.3067365439,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F5",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": 0.010478927077569434,
+      "cached": 0.00894974900991716,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C18",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -6.811123932835739,
+      "cached": -6.81379558997654,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C39",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -6.811123932835739,
+      "cached": -6.81379558997654,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C60",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -6.811123932835739,
+      "cached": -6.81379558997654,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C81",
+      "source": "Temp_Stab_1K/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -6.811123932835739,
+      "cached": -6.81379558997654,
+      "matches": false
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "P6",
+      "source": "Temp_Stab/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": 4.28949315965787,
+      "cached": 4.28949315965787,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "Q6",
+      "source": "Temp_Stab/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": 0.0007583755427351245,
+      "cached": 0.000758375542735124,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "R6",
+      "source": "Temp_Stab/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -27467.080529745042,
+      "cached": -27467.080529745,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "S6",
+      "source": "Temp_Stab/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": 2.0252314106956173,
+      "cached": 2.02523141069562,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C6",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": 4.280832756955124,
+      "cached": 4.28826089331618,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "D6",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": 5.516150224694717e-05,
+      "cached": 5.66126417980994e-05,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "E6",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -27630.40157223796,
+      "cached": -27646.9193031161,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F6",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": 0.010347157044174299,
+      "cached": 0.0098886652531482,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C21",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -6.745703508847158,
+      "cached": -6.74973615798734,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C42",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -6.745703508847158,
+      "cached": -6.74973615798734,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C63",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -6.745703508847158,
+      "cached": -6.74973615798734,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C84",
+      "source": "Temp_Stab_1K/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -6.745703508847158,
+      "cached": -6.74973615798734,
+      "matches": false
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "P7",
+      "source": "Temp_Stab/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": 4.270397359419676,
+      "cached": 4.27039735941968,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "Q7",
+      "source": "Temp_Stab/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": 0.0008487019302101432,
+      "cached": 0.000848701930210143,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "R7",
+      "source": "Temp_Stab/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -27173.248076487253,
+      "cached": -27173.2480764873,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "S7",
+      "source": "Temp_Stab/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": 2.0597356150225243,
+      "cached": 2.05973561502252,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C7",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": 4.260970376365819,
+      "cached": 4.26890267792101,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "D7",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": 4.964136539137183e-05,
+      "cached": 4.93609079527985e-05,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "E7",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -27335.696101983,
+      "cached": -27350.1814050991,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F7",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": 0.010625912876839186,
+      "cached": 0.00908718359797571,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C24",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -6.673753931148194,
+      "cached": -6.67729038210428,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C45",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -6.673753931148194,
+      "cached": -6.67729038210428,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C66",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -6.673753931148194,
+      "cached": -6.67729038210428,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C87",
+      "source": "Temp_Stab_1K/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -6.673753931148194,
+      "cached": -6.67729038210428,
+      "matches": false
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "P8",
+      "source": "Temp_Stab/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": 4.244004572350405,
+      "cached": 4.24400457235041,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "Q8",
+      "source": "Temp_Stab/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": 0.0007997398308125166,
+      "cached": 0.000799739830812517,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "R8",
+      "source": "Temp_Stab/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -26931.359532577902,
+      "cached": -26931.3595325779,
+      "matches": true
+    },
+    {
+      "sheet": "bulk a 300k",
+      "cell": "S8",
+      "source": "Temp_Stab/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": 2.0995233332636927,
+      "cached": 2.09952333326369,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C8",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": 4.233833133475135,
+      "cached": 4.24203463696842,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "D8",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": 4.065102957305493e-05,
+      "cached": 5.26061749030272e-05,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "E8",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -27094.511407932012,
+      "cached": -27094.5102804533,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F8",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": 0.019554793195110675,
+      "cached": 0.0202474209305801,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C27",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -6.614870949202151,
+      "cached": -6.61487067393878,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C48",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -6.614870949202151,
+      "cached": -6.61487067393878,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C69",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -6.614870949202151,
+      "cached": -6.61487067393878,
+      "matches": false
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "C90",
+      "source": "Temp_Stab_1K/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -6.614870949202151,
+      "cached": -6.61487067393878,
+      "matches": false
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C4",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z1",
+      "calculated": 32.52704774816176,
+      "cached": 32.5270477481618,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D4",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z1",
+      "calculated": 0.006804449815447396,
+      "cached": 0.0068044498154474,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C5",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z1",
+      "calculated": 32.83310811887255,
+      "cached": 32.8331081188726,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D5",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z1",
+      "calculated": 0.011091774694106922,
+      "cached": 0.0110917746941069,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C6",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z1",
+      "calculated": 0.30606037071078873,
+      "cached": 0.306060370710789,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D6",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z1",
+      "calculated": 0.00016742005869212526,
+      "cached": 0.000167420058692125,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C9",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z2",
+      "calculated": 30.344344990808825,
+      "cached": 30.3443449908088,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D9",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z2",
+      "calculated": 0.006071030909279957,
+      "cached": 0.00607103090927996,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C10",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z2",
+      "calculated": 30.35092614889706,
+      "cached": 30.3509261488971,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D10",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z2",
+      "calculated": 0.006461875636155018,
+      "cached": 0.00646187563615502,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C11",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z2",
+      "calculated": 0.006581158088234673,
+      "cached": 0.00658115808823467,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D11",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z2",
+      "calculated": 2.7178644990940756e-06,
+      "cached": 2.71786449909408e-06,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C14",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z3",
+      "calculated": 28.154775995710786,
+      "cached": 28.1547759957108,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D14",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z3",
+      "calculated": 0.0051506941722684885,
+      "cached": 0.00515069417226849,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C15",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z3",
+      "calculated": 28.164810799632352,
+      "cached": 28.1648107996324,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D15",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z3",
+      "calculated": 0.005448093275165558,
+      "cached": 0.00544809327516556,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C16",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z3",
+      "calculated": 0.010034803921566748,
+      "cached": 0.0100348039215667,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D16",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z3",
+      "calculated": 3.776882307960341e-06,
+      "cached": 3.77688230796034e-06,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C19",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z4",
+      "calculated": 25.986248268995098,
+      "cached": 25.9862482689951,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D19",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z4",
+      "calculated": 0.0046364302470572475,
+      "cached": 0.00463643024705725,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C20",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z4",
+      "calculated": 25.987071537990197,
+      "cached": 25.9870715379902,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D20",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z4",
+      "calculated": 0.004876690786978682,
+      "cached": 0.00487669078697868,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C21",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z4",
+      "calculated": 0.0008232689950986583,
+      "cached": 0.000823268995098658,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D21",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiC/z4",
+      "calculated": 3.0137980378440173e-07,
+      "cached": 3.01379803784402e-07,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C27",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z1",
+      "calculated": 31.722445925245097,
+      "cached": 31.7224459252451,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D27",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z1",
+      "calculated": 0.007135685674994691,
+      "cached": 0.00713568567499469,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C28",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z1",
+      "calculated": 32.00288757659314,
+      "cached": 32.0028875765931,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D28",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z1",
+      "calculated": 0.007870517782860516,
+      "cached": 0.00787051778286052,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C29",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z1",
+      "calculated": 0.2804416513480419,
+      "cached": 0.280441651348042,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D29",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z1",
+      "calculated": 0.00013205231987569122,
+      "cached": 0.000132052319875691,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C32",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z2",
+      "calculated": 29.685717110906864,
+      "cached": 29.6857171109069,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D32",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z2",
+      "calculated": 0.006628285035464961,
+      "cached": 0.00662828503546496,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C33",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z2",
+      "calculated": 29.71987325367647,
+      "cached": 29.7198732536765,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D33",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z2",
+      "calculated": 0.006279250414307108,
+      "cached": 0.00627925041430711,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C34",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z2",
+      "calculated": 0.0341561427696071,
+      "cached": 0.0341561427696071,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D34",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z2",
+      "calculated": 1.4843001179397032e-05,
+      "cached": 1.4843001179397e-05,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C37",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z3",
+      "calculated": 27.580153109681373,
+      "cached": 27.5801531096814,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D37",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z3",
+      "calculated": 0.005730803406771535,
+      "cached": 0.00573080340677154,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C38",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z3",
+      "calculated": 27.587559834558824,
+      "cached": 27.5875598345588,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D38",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z3",
+      "calculated": 0.005378406579494853,
+      "cached": 0.00537840657949485,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C39",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z3",
+      "calculated": 0.007406724877451865,
+      "cached": 0.00740672487745186,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D39",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z3",
+      "calculated": 2.9830206653291866e-06,
+      "cached": 2.98302066532919e-06,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C42",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z4",
+      "calculated": 25.460494868259804,
+      "cached": 25.4604948682598,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D42",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z4",
+      "calculated": 0.005575253631405243,
+      "cached": 0.00557525363140524,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C43",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z4",
+      "calculated": 25.46175799632353,
+      "cached": 25.4617579963235,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D43",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z4",
+      "calculated": 0.0050534141352086065,
+      "cached": 0.00505341413520861,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "C44",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z4",
+      "calculated": 0.0012631280637265263,
+      "cached": 0.00126312806372653,
+      "matches": true
+    },
+    {
+      "sheet": "SupAnalys",
+      "cell": "D44",
+      "source": "Surfaces/100 Atomic Surface Analisis/TiN/z4",
+      "calculated": 5.272895105500102e-07,
+      "cached": 5.2728951055001e-07,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D5",
+      "source": "Elastic/A-Ti(C1.0,N0.0)/Ti(C1.0,N0.0)_v1.log",
+      "calculated": 258.996497097906,
+      "cached": 258.996497097906,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D6",
+      "source": "Elastic/A-Ti(C1.0,N0.0)/Ti(C1.0,N0.0)_v1.log",
+      "calculated": 533.459232326665,
+      "cached": 533.459232326665,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D7",
+      "source": "Elastic/A-Ti(C1.0,N0.0)/Ti(C1.0,N0.0)_v1.log",
+      "calculated": 121.765129484372,
+      "cached": 121.765129484372,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D8",
+      "source": "Elastic/A-Ti(C1.0,N0.0)/Ti(C1.0,N0.0)_v1.log",
+      "calculated": 165.178430498491,
+      "cached": 165.178430498491,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J5",
+      "source": "Elastic/A-Ti(C1.0,N0.0): average of available versions / 100",
+      "calculated": 2.58996497097906,
+      "cached": 2.58996497097906,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J6",
+      "source": "Elastic/A-Ti(C1.0,N0.0): average of available versions / 100",
+      "calculated": 5.33459232326665,
+      "cached": 5.33459232326665,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J7",
+      "source": "Elastic/A-Ti(C1.0,N0.0): average of available versions / 100",
+      "calculated": 1.21765129484372,
+      "cached": 1.21765129484372,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J8",
+      "source": "Elastic/A-Ti(C1.0,N0.0): average of available versions / 100",
+      "calculated": 1.65178430498491,
+      "cached": 1.65178430498491,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D10",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v1.log",
+      "calculated": 249.665429810036,
+      "cached": 249.665429810036,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D11",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v1.log",
+      "calculated": 504.760989175178,
+      "cached": 504.760989175178,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D12",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v1.log",
+      "calculated": 122.102672882495,
+      "cached": 122.102672882495,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D13",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v1.log",
+      "calculated": 148.661797499505,
+      "cached": 148.661797499505,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E10",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v2.log",
+      "calculated": 249.563094931137,
+      "cached": 249.563094931137,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E11",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v2.log",
+      "calculated": 505.029847785132,
+      "cached": 505.029847785132,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E12",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v2.log",
+      "calculated": 121.752247974975,
+      "cached": 121.752247974975,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E13",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v2.log",
+      "calculated": 149.206039333902,
+      "cached": 149.206039333902,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F10",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v3.log",
+      "calculated": 250.413464246629,
+      "cached": 250.413464246629,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F11",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v3.log",
+      "calculated": 506.33790167491,
+      "cached": 506.33790167491,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F12",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v3.log",
+      "calculated": 122.321272857487,
+      "cached": 122.321272857487,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F13",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v3.log",
+      "calculated": 151.587507598553,
+      "cached": 151.587507598553,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G10",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v4.log",
+      "calculated": 250.170727927755,
+      "cached": 250.170727927755,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G11",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v4.log",
+      "calculated": 506.315335329855,
+      "cached": 506.315335329855,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G12",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v4.log",
+      "calculated": 122.252873744932,
+      "cached": 122.252873744932,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G13",
+      "source": "Elastic/B-Ti(C0.75,N0.25)/Ti(C0.75,N0.25)_v4.log",
+      "calculated": 149.3380950728,
+      "cached": 149.3380950728,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J10",
+      "source": "Elastic/B-Ti(C0.75,N0.25): average of available versions / 100",
+      "calculated": 2.4995317922888924,
+      "cached": 2.49953179228889,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J11",
+      "source": "Elastic/B-Ti(C0.75,N0.25): average of available versions / 100",
+      "calculated": 5.056110184912687,
+      "cached": 5.05611018491269,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J12",
+      "source": "Elastic/B-Ti(C0.75,N0.25): average of available versions / 100",
+      "calculated": 1.2210726686497224,
+      "cached": 1.22107266864972,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J13",
+      "source": "Elastic/B-Ti(C0.75,N0.25): average of available versions / 100",
+      "calculated": 1.4969835987619,
+      "cached": 1.4969835987619,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D15",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v1.log",
+      "calculated": 257.286128984428,
+      "cached": 257.286128984428,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D16",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v1.log",
+      "calculated": 510.132981819799,
+      "cached": 510.132981819799,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D17",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v1.log",
+      "calculated": 130.607473062468,
+      "cached": 130.607473062468,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D18",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v1.log",
+      "calculated": 163.578838223948,
+      "cached": 163.578838223948,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E15",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v2.log",
+      "calculated": 256.676101449438,
+      "cached": 256.676101449438,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E16",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v2.log",
+      "calculated": 508.975923005026,
+      "cached": 508.975923005026,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E17",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v2.log",
+      "calculated": 130.650336557534,
+      "cached": 130.650336557534,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E18",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v2.log",
+      "calculated": 163.507474222497,
+      "cached": 163.507474222497,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F15",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v3.log",
+      "calculated": 256.364281149995,
+      "cached": 256.364281149995,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F16",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v3.log",
+      "calculated": 509.049185855081,
+      "cached": 509.049185855081,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F17",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v3.log",
+      "calculated": 130.426341554965,
+      "cached": 130.426341554965,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F18",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v3.log",
+      "calculated": 162.32059587115,
+      "cached": 162.32059587115,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G15",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v4.log",
+      "calculated": 257.82111522276,
+      "cached": 257.82111522276,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G16",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v4.log",
+      "calculated": 509.246158794966,
+      "cached": 509.246158794966,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G17",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v4.log",
+      "calculated": 131.642981464975,
+      "cached": 131.642981464975,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G18",
+      "source": "Elastic/C-Ti(C0.5,N0.5)/Ti(C0.5,N0.5)_v4.log",
+      "calculated": 163.53608156445,
+      "cached": 163.53608156445,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J15",
+      "source": "Elastic/C-Ti(C0.5,N0.5): average of available versions / 100",
+      "calculated": 2.5703690670165527,
+      "cached": 2.57036906701655,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J16",
+      "source": "Elastic/C-Ti(C0.5,N0.5): average of available versions / 100",
+      "calculated": 5.093510623687179,
+      "cached": 5.09351062368718,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J17",
+      "source": "Elastic/C-Ti(C0.5,N0.5): average of available versions / 100",
+      "calculated": 1.308317831599855,
+      "cached": 1.30831783159986,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J18",
+      "source": "Elastic/C-Ti(C0.5,N0.5): average of available versions / 100",
+      "calculated": 1.6323574747051126,
+      "cached": 1.63235747470511,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D20",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v1.log",
+      "calculated": 273.110616474969,
+      "cached": 273.110616474969,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D21",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v1.log",
+      "calculated": 538.122986124945,
+      "cached": 538.122986124945,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D22",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v1.log",
+      "calculated": 140.58231548249,
+      "cached": 140.58231548249,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D23",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v1.log",
+      "calculated": 180.229775761301,
+      "cached": 180.229775761301,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E20",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v2.log",
+      "calculated": 272.448694951095,
+      "cached": 272.448694951095,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E21",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v2.log",
+      "calculated": 535.625041599968,
+      "cached": 535.625041599968,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E22",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v2.log",
+      "calculated": 140.433226047433,
+      "cached": 140.433226047433,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "E23",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v2.log",
+      "calculated": 180.674863519449,
+      "cached": 180.674863519449,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F20",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v3.log",
+      "calculated": 272.650545779978,
+      "cached": 272.650545779978,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F21",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v3.log",
+      "calculated": 537.350735769956,
+      "cached": 537.350735769956,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F22",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v3.log",
+      "calculated": 140.369080484961,
+      "cached": 140.369080484961,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "F23",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v3.log",
+      "calculated": 180.41795155,
+      "cached": 180.41795155,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G20",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v4.log",
+      "calculated": 272.791164859456,
+      "cached": 272.791164859456,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G21",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v4.log",
+      "calculated": 537.316902735038,
+      "cached": 537.316902735038,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G22",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v4.log",
+      "calculated": 140.762826695048,
+      "cached": 140.762826695048,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "G23",
+      "source": "Elastic/D-Ti(C0.25,N0.75)/Ti(C0.25,N0.75)_v4.log",
+      "calculated": 179.991518080547,
+      "cached": 179.991518080547,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J20",
+      "source": "Elastic/D-Ti(C0.25,N0.75): average of available versions / 100",
+      "calculated": 2.727502555163745,
+      "cached": 2.72750255516374,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J21",
+      "source": "Elastic/D-Ti(C0.25,N0.75): average of available versions / 100",
+      "calculated": 5.371039165574768,
+      "cached": 5.37103916557477,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J22",
+      "source": "Elastic/D-Ti(C0.25,N0.75): average of available versions / 100",
+      "calculated": 1.4053686217748298,
+      "cached": 1.40536862177483,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J23",
+      "source": "Elastic/D-Ti(C0.25,N0.75): average of available versions / 100",
+      "calculated": 1.8032852722782424,
+      "cached": 1.80328527227824,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D25",
+      "source": "Elastic/E-Ti(C0.0,N1.0)/Ti(C0.0,N1.0)_v1.log",
+      "calculated": 294.994074590783,
+      "cached": 294.994074590783,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D26",
+      "source": "Elastic/E-Ti(C0.0,N1.0)/Ti(C0.0,N1.0)_v1.log",
+      "calculated": 579.815768903228,
+      "cached": 579.815768903228,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D27",
+      "source": "Elastic/E-Ti(C0.0,N1.0)/Ti(C0.0,N1.0)_v1.log",
+      "calculated": 152.583700796225,
+      "cached": 152.583700796225,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "D28",
+      "source": "Elastic/E-Ti(C0.0,N1.0)/Ti(C0.0,N1.0)_v1.log",
+      "calculated": 188.253083336203,
+      "cached": 188.253083336203,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J25",
+      "source": "Elastic/E-Ti(C0.0,N1.0): average of available versions / 100",
+      "calculated": 2.94994074590783,
+      "cached": 2.94994074590783,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J26",
+      "source": "Elastic/E-Ti(C0.0,N1.0): average of available versions / 100",
+      "calculated": 5.79815768903228,
+      "cached": 5.79815768903228,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J27",
+      "source": "Elastic/E-Ti(C0.0,N1.0): average of available versions / 100",
+      "calculated": 1.52583700796225,
+      "cached": 1.52583700796225,
+      "matches": true
+    },
+    {
+      "sheet": "Datos El\u00e1sticos",
+      "cell": "J28",
+      "source": "Elastic/E-Ti(C0.0,N1.0): average of available versions / 100",
+      "calculated": 1.8825308333620299,
+      "cached": 1.88253083336203,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F15",
+      "source": "Surfaces/1k (100) Real/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -27764.514,
+      "cached": -27764.514,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F16",
+      "source": "Surfaces/1k (100) Real/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -27806.88109019608,
+      "cached": -27806.8810901961,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F18",
+      "source": "Surfaces/1k (100) Real/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -26927.429,
+      "cached": -26927.429,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F19",
+      "source": "Surfaces/1k (100) Real/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -27543.562498039217,
+      "cached": -27543.5624980392,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F21",
+      "source": "Surfaces/1k (100) Real/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -26545.474,
+      "cached": -26545.474,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F22",
+      "source": "Surfaces/1k (100) Real/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -27312.902945098038,
+      "cached": -27312.902945098,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F24",
+      "source": "Surfaces/1k (100) Real/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -26506.589,
+      "cached": -26506.589,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F25",
+      "source": "Surfaces/1k (100) Real/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -27091.254196078433,
+      "cached": -27091.2541960784,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F27",
+      "source": "Surfaces/1k (100) Real/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -26837.633,
+      "cached": -26837.633,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F28",
+      "source": "Surfaces/1k (100) Real/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -26905.297760784313,
+      "cached": -26905.2977607843,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F36",
+      "source": "Surfaces/1k (110)/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -31126.724,
+      "cached": -31126.724,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F37",
+      "source": "Surfaces/1k (110)/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -31155.07510588235,
+      "cached": -31155.0751058824,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F39",
+      "source": "Surfaces/1k (110)/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -30163.58,
+      "cached": -30163.58,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F40",
+      "source": "Surfaces/1k (110)/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -30819.962498039215,
+      "cached": -30819.9624980392,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F42",
+      "source": "Surfaces/1k (110)/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -29715.331,
+      "cached": -29715.331,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F43",
+      "source": "Surfaces/1k (110)/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -30593.36897647059,
+      "cached": -30593.3689764706,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F45",
+      "source": "Surfaces/1k (110)/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -29683.424,
+      "cached": -29683.424,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F46",
+      "source": "Surfaces/1k (110)/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -30325.193843137255,
+      "cached": -30325.1938431373,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F48",
+      "source": "Surfaces/1k (110)/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -30040.268,
+      "cached": -30040.268,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F49",
+      "source": "Surfaces/1k (110)/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -30101.77685882353,
+      "cached": -30101.7768588235,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F57",
+      "source": "Surfaces/1k (111) Ti/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -32459.281,
+      "cached": -32459.281,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F58",
+      "source": "Surfaces/1k (111) Ti/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -32564.273301960784,
+      "cached": -32564.2733019608,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F60",
+      "source": "Surfaces/1k (111) Ti/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -31603.967,
+      "cached": -31603.967,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F61",
+      "source": "Surfaces/1k (111) Ti/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -32330.446184313725,
+      "cached": -32330.4461843137,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F63",
+      "source": "Surfaces/1k (111) Ti/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -31189.212,
+      "cached": -31189.212,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F64",
+      "source": "Surfaces/1k (111) Ti/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -32166.11339215686,
+      "cached": -32166.1133921569,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F66",
+      "source": "Surfaces/1k (111) Ti/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -31297.08,
+      "cached": -31297.08,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F67",
+      "source": "Surfaces/1k (111) Ti/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -32073.650588235294,
+      "cached": -32073.6505882353,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F69",
+      "source": "Surfaces/1k (111) Ti/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -31797.767,
+      "cached": -31797.767,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F70",
+      "source": "Surfaces/1k (111) Ti/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -31868.421329411765,
+      "cached": -31868.4213294118,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F78",
+      "source": "Surfaces/1k (111) X/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -33181.975,
+      "cached": -33181.975,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F79",
+      "source": "Surfaces/1k (111) X/A-Ti(C1.0,N0.0)/temp_v1.log",
+      "calculated": -33225.037113207545,
+      "cached": -33225.0371132075,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F81",
+      "source": "Surfaces/1k (111) X/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -32011.337,
+      "cached": -32011.337,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F82",
+      "source": "Surfaces/1k (111) X/B-Ti(C0.75,N0.25)/temp_v1.log",
+      "calculated": -32706.39779245283,
+      "cached": -32706.3977924528,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F84",
+      "source": "Surfaces/1k (111) X/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -31320.233,
+      "cached": -31320.233,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F85",
+      "source": "Surfaces/1k (111) X/C-Ti(C0.5,N0.5)/temp_v1.log",
+      "calculated": -32248.36628301887,
+      "cached": -32248.3662830189,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F87",
+      "source": "Surfaces/1k (111) X/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -31173.099,
+      "cached": -31173.099,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F88",
+      "source": "Surfaces/1k (111) X/D-Ti(C0.25,N0.75)/temp_v1.log",
+      "calculated": -31812.421509433963,
+      "cached": -31812.421509434,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F90",
+      "source": "Surfaces/1k (111) X/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -31374.633,
+      "cached": -31374.633,
+      "matches": true
+    },
+    {
+      "sheet": "Energias Superficiales",
+      "cell": "F91",
+      "source": "Surfaces/1k (111) X/E-Ti(C0.0,N1.0)/temp_v1.log",
+      "calculated": -31373.98437735849,
+      "cached": -31373.9843773585,
+      "matches": true
+    }
+  ]
+}

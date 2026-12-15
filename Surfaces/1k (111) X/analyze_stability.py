@@ -27,7 +27,7 @@ def analyze_folder(folder_name, archive_name):
 
 def analyze_stability():
     print("Legacy analysis: historical sampling and formulas; existing outputs are replaced.")
-    run_stability(Path.cwd(), Path.cwd(), kind="surface-other", overwrite=True, show=True)
+    run_stability(Path.cwd(), Path.cwd(), kind="surface-111-x", overwrite=True, show=True)
 
 
 if __name__ == "__main__":

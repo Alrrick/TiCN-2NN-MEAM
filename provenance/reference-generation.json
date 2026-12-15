@@ -1,0 +1,67 @@
+{
+  "method": "Unmodified source scripts executed with Agg in temporary working directories; only the final exit() was intercepted. Source data directories read through symlinks.",
+  "cases": {
+    "Surfaces/1k (100) Real/analyze_stability.py": {
+      "block_count": 3,
+      "source": "Surfaces_3/1k (100) Real/analizador_mk3.py",
+      "source_sha256": "9ddb8f47aa918d253b89c013005545b949065710d9255887cb640aab3e203750"
+    },
+    "Surfaces/1k (110)/analyze_stability.py": {
+      "block_count": 3,
+      "source": "Surfaces_3/1k (110)/analizador_mk3.py",
+      "source_sha256": "9ddb8f47aa918d253b89c013005545b949065710d9255887cb640aab3e203750"
+    },
+    "Surfaces/1k (111) Ti/analyze_stability.py": {
+      "block_count": 3,
+      "source": "Surfaces_3/1k (111) Ti/analizador_mk3.py",
+      "source_sha256": "9ddb8f47aa918d253b89c013005545b949065710d9255887cb640aab3e203750"
+    },
+    "Surfaces/1k (111) X/analyze_stability.py": {
+      "block_count": 2,
+      "source": "Surfaces_3/1k (111) X/analizador_mk3.py",
+      "source_sha256": "5eb5086fe4302a7550c6d40de21f9c09cb1de73da97784d8678f1deb666ad651"
+    },
+    "Temp_Stab/analyze_stability.py": {
+      "block_count": 2,
+      "source": "Temp_Stab_3/analizador_mk3.py",
+      "source_sha256": "5eb5086fe4302a7550c6d40de21f9c09cb1de73da97784d8678f1deb666ad651"
+    },
+    "Temp_Stab_1K/analyze_stability.py": {
+      "block_count": 2,
+      "source": "Temp_Stab_3_1K/analizador_mk3.py",
+      "source_sha256": "5eb5086fe4302a7550c6d40de21f9c09cb1de73da97784d8678f1deb666ad651"
+    }
+  },
+  "saved_result_comparison": [
+    {
+      "dataset": "Surfaces/1k (100) Real",
+      "max_absolute_difference_from_saved_results": 0.0,
+      "cases": 5
+    },
+    {
+      "dataset": "Surfaces/1k (110)",
+      "max_absolute_difference_from_saved_results": 0.0,
+      "cases": 5
+    },
+    {
+      "dataset": "Surfaces/1k (111) Ti",
+      "max_absolute_difference_from_saved_results": 0.0,
+      "cases": 5
+    },
+    {
+      "dataset": "Surfaces/1k (111) X",
+      "max_absolute_difference_from_saved_results": 0.0,
+      "cases": 5
+    },
+    {
+      "dataset": "Temp_Stab",
+      "max_absolute_difference_from_saved_results": 0.0,
+      "cases": 5
+    },
+    {
+      "dataset": "Temp_Stab_1K",
+      "max_absolute_difference_from_saved_results": 0.0,
+      "cases": 5
+    }
+  ]
+}

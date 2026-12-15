@@ -14,7 +14,7 @@ boundary p p p      # p= periodico en x y z
 #------- INFORMACION DE LA ESTRUCTURA -------
 
 #archivo con la estructura del cristal
-read_data Ti(C1.0,N0.0)_surf_v${i}.data
+read_data Ti(C1.0,N0.0)_v${i}.data
 
 mass 1 47.867
 mass 2 12.0107
@@ -61,11 +61,11 @@ min_style cg
 minimize 1.0e-5 1.0e-7 1000 1000
 
 fix 2 all npt temp ${Temper} ${Temper} 0.1 iso 0 0 1 drag 0.2
-run 20000
+run 50000
 
 unfix 2
 fix 2 all npt temp ${Temper} ${Temper} 0.1 iso 0 0 1 
-run 30000
+run 50000
 
 
 clear

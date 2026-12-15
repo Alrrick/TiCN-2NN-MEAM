@@ -1,9 +1,11 @@
 #!/bin/bash
-
-cd 'Surfaces'
-bash corredor
-cd ..
-cd 'Temp_Stab'
-bash corredor
-cd ..
-
+# Run from the repository root. The default bulk dataset is 300 K.
+# Use `bash corredor 1K` to launch the separate 1 K bulk cases instead.
+set -e
+case "${1:-300K}" in
+  300K) bulk_directory=Temp_Stab ;;
+  1K) bulk_directory=Temp_Stab_1K ;;
+  *) echo "Usage: bash corredor [300K|1K]" >&2; exit 2 ;;
+esac
+(cd Surfaces && bash corredor)
+(cd "$bulk_directory" && bash corredor)

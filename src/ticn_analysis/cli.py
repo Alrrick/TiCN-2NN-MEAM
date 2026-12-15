@@ -6,6 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .analysis import bulk_statistics, surface_energy
+from .cases import LEGACY_CASES
 from .io import read_thermo
 from .layers import analyze_layer, layer_paths
 from .legacy import run_stability
@@ -43,7 +44,7 @@ def parser() -> argparse.ArgumentParser:
         "legacy", help="reproduce archived five-composition tables and plots"
     )
     legacy.add_argument("input", type=Path)
-    legacy.add_argument("--kind", choices=("bulk", "surface-100", "surface-other"), required=True)
+    legacy.add_argument("--kind", choices=(*LEGACY_CASES, "surface-other"), required=True)
     energy = commands.add_parser(
         "surface-energy", help="two equivalent faces, composition-matched bulk"
     )

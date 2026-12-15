@@ -60,7 +60,7 @@ These are LAMMPS `metal` units. The time step is 0.001 ps, or 1 femtosecond.
 Each step advances the simulated clock by that amount; it does not describe
 how long the computer takes to run it.
 
-## Run a bulk TiC simulation
+## Run a bulk TiC simulation at 300 K
 
 **Bulk** means a crystal without an exposed surface. The simulation repeats the
 box in every direction to represent the interior of a larger crystal.
@@ -91,8 +91,10 @@ with atom positions over time. Running the same case again replaces its outputs.
 
 The input starts with 4096 atoms in an 8 × 8 × 8 array of cubic cells. It first
 adjusts the atom positions to lower the energy. This step is called
-**minimization**. It then runs two stages of 50,000 steps each at 1 K and 0 bar.
-Together, these stages cover 100 ps of simulated time.
+**minimization**. It then runs two stages of 50,000 steps each at 300 K and 0 bar.
+Together, these stages cover 100 ps of simulated time. For the separate 1 K
+workflow, copy from `Temp_Stab_1K/` instead of `Temp_Stab/` and use a distinct
+run directory. Keep the temperatures explicit when selecting bulk references.
 
 I use **NPT** conditions: the number of atoms stays fixed while temperature and
 pressure are controlled. The box can change size. The first stage also uses a
@@ -112,7 +114,8 @@ mpirun -np 4 lmp -in temp_code.inp
 MPI lets the processes share the calculation. Start with one process if you
 have not set it up. The old scripts named `corredor` also launch runs, but they
 have fixed process counts. I recommend the explicit commands above while
-learning. The root `corredor` launches surface and bulk cases, not elastic cases.
+learning. The root `corredor` launches surfaces and 300 K bulk cases by default.
+`bash corredor 1K` selects the separate 1 K bulk dataset; neither launches elastic cases.
 
 ## Read the log from your new run
 
@@ -131,7 +134,8 @@ includes every row in block 3. To skip early readings in that block, use
 
 ## Repeat my five-composition analysis
 
-The README example reads all five saved bulk logs. My script calculates the
+The README example reads all five saved 300 K bulk logs. The 1 K dataset has
+its own script in `Temp_Stab_1K`. For that folder, use `ticn-analyze legacy` with `--kind bulk-1k`. My script calculates the
 size of a cubic cell from each saved box volume:
 
 ```text
@@ -258,20 +262,21 @@ cd 'Surfaces/1k (100) Real'
 MPLBACKEND=Agg python analyze_stability.py
 ```
 
-This writes `results.txt`, `lattice_parameter.png`, and `provenance.json` in that folder. My (100)
-analyzer joins the first three thermo blocks; the other surface analyzers join
-the first two. All use `[150:-1]`. These averages do not describe only the final
+This writes `results.txt`, `lattice_parameter.png`, and `provenance.json` in that
+folder. The (100), (110), and Ti-terminated (111) analyzers join the first three thermo blocks; the X-terminated (111) analyzer
+joins the first two. All use `[150:-1]`. These averages do not describe only the final
 1 K stage.
 
 The surface script inherits the bulk cell-size formula, but slab volume includes
 empty space. Its reported `a` is therefore **not a physical lattice parameter**.
-I use it only to compare with earlier calculations. The compatibility script does not calculate surface energy. The
+I use it only to compare with earlier calculations. The compatibility script does not calculate
+surface energy. The
 `ticn-analyze surface-energy` command evaluates the formula below from explicit
 energy, atom-count, and area inputs; it does not infer them from the logs.
 
-The saved (110) log for `B-Ti(C0.75,N0.25)` stops during heating. Its analyzer
-reports `incomplete thermo block 2`. Rerun that case in a working copy before
-analyzing a full new set. Do not treat the partial log as a finished run.
+All 20 corrected surface logs have four complete thermo blocks, including the
+(110) case for `B-Ti(C0.75,N0.25)`. The incomplete log from the superseded archive
+is no longer used. Truncated-log handling is tested with synthetic input.
 
 ### Calculate surface energy
 
@@ -300,8 +305,12 @@ The factor of two accounts for two faces. Check that the faces are equivalent
 before reporting one surface's energy. If a slab has excess atoms of one element
 or a polar surface, a broader treatment needs **chemical potentials**: reference
 energy costs for adding or removing each species. State the convention you use.
-My workbook's `Energias Superficiales` sheet contains the surface calculations;
-the Python script does not rebuild that sheet automatically.
+The `Energias Superficiales` sheet in `Tablitas de datos_3.xlsx` contains the
+surface calculations. Its slab energies match the corrected logs, but its bulk
+reference cells do not match the supplied 1 K analysis. The workbook also uses
+`4.155/0.259` for the unit conversion, whereas the CLI uses 16.02176634.
+See [the workbook audit](archive-audit.md) before comparing derived energies;
+the CLI does not silently reproduce those differing workbook choices.
 
 ## Measure surface-layer rippling
 
