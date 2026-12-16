@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper below when using this potential, code or data."
+message: "If you use this potential, code or data, please cite our paper."
 type: software
 title: "2NN MEAM interatomic potential for TiCₓN₁₋ₓ"
 authors:

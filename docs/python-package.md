@@ -1,10 +1,10 @@
 # Choose what to analyze with Python
 
-The `ticn-analyze` command selects input files and readings and saves
-the results to a chosen location. Complete the [Python setup](getting-started.md)
-first. Start in the repository root with the Python environment active.
+I use `ticn-analyze` in a terminal to choose the input, the readings to
+include and where to save the result. Complete the [Python setup](getting-started.md)
+first. Start in the repository root with your Python environment active.
 
-| Goal | Command |
+| Your goal | Command |
 | --- | --- |
 | Study one stage of a bulk run | `ticn-analyze bulk` |
 | Compare atom heights near a surface | `ticn-analyze layers` |
@@ -18,8 +18,8 @@ options for a bulk run.
 
 ## Choose rows from one bulk log
 
-This example uses the same TiC log as the tutorial and saves the report
-under a different name.
+I use the TiC log from the tutorial here. If you already ran that example,
+this command saves a second copy under a different name.
 
 ```bash
 ticn-analyze bulk 'Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log' \
@@ -38,14 +38,11 @@ The program checks every table for missing or unexpected data. It accepts
 changes in spacing and column order. If a table ends early, inspect the
 log at the location in the error message.
 
-For each sample, the program calculates the lattice parameter as
-`(volume / number_of_cells) ** (1/3)`. It then reports the mean and sample
-standard deviation (SD), a measure of spread. The energy is the total
-potential energy of the box in eV.
-
-Before setting `--geometry cubic-bulk`, check that the cells are cubic
-and fill the box. Volume alone cannot establish this. The program rejects
-the `slab` geometry because the box includes vacuum.
+The lattice calculation is `(volume / number_of_cells) ** (1/3)` per sample,
+followed by the mean and sample standard deviation (SD), a measure of spread. `--geometry cubic-bulk` declares
+that you checked that the crystal has cubic cells and fills the box. Volume alone cannot verify
+that declaration. Slabs are rejected because their volume includes vacuum.
+I report the total potential energy of the box in eV. Each SD describes the spread of the selected readings.
 
 ## Analyze layer exports
 
@@ -58,21 +55,20 @@ For layers, `--start` and `--stop` refer to **file numbers**. The command
 reads files 400 through 450 for layers z1 through z4. It stops before 451.
 Use `--names z1 z2` for two layers or `--stride 2` for every other file.
 
-The program groups Ti atoms (type 1) separately from C and N atoms
-(types 2 and 3). It checks atom types, positions and sample counts. If
-positions wrap across the edge of the box, correct them before averaging.
+I group Ti atoms (type 1) separately from C and N atoms (types 2 and 3).
+The program checks the types, positions and sample counts. If positions
+wrap across the edge of the simulation box, correct them before averaging.
 
 Open `runs/layers-tic.json` and compare the two mean heights in each layer.
 Their absolute difference measures rippling. The report also gives counts
-and standard deviations. Nearby atoms and successive frames can move
-together, so treating every reading as independent can understate uncertainty.
-
-By default, `legacy_width_error_angstrom` is empty (`null`). Use `--legacy`
-to reproduce the original formula, whose value depends on the coordinate origin.
+and standard deviations. Nearby atoms and successive frames can move together,
+so counting each as an independent measurement could understate uncertainty.
+I leave `legacy_width_error_angstrom` empty (`null`) by default. Use `--legacy`
+only to check my old formula, whose value changes with the coordinate origin.
 
 ## Calculate surface energy
 
-This example uses simple, invented values to make the arithmetic easy to check.
+I use made-up numbers here so you can check the arithmetic by hand.
 
 ```bash
 ticn-analyze surface-energy --slab-energy -90 --atoms 10 \
@@ -84,11 +80,10 @@ The slab has 10 eV more energy than the same number of bulk atoms.
 Its two faces cover 10 Å² together. Look for **1 eV/Å²** or **16.02176634 J/m²**
 in the report.
 
-The formula `(E_slab - N*e_bulk)/(2*A)` uses the area of one face and gives
-a result in eV/Å². The report also gives the value in J/m². Only set
-`--equivalent-faces` after checking both faces. Match the bulk and slab
-composition, potential, temperature and reference state. The command
-does not apply chemical potential corrections for excess atoms.
+The formula is `(E_slab - N*e_bulk)/(2*A)` in eV/Å² and J/m². Area is for one face.
+The required flag asserts two equivalent faces. You must also check
+matching composition, potential, temperature/reference state, and a suitable
+surface convention. Excess-species chemical-potential corrections are not implemented.
 
 ## Reproduce historical analysis
 
@@ -98,7 +93,7 @@ MPLBACKEND=Agg ticn-analyze legacy 'Surfaces/1k (100) Real' \
   --kind surface-100 --output runs/legacy-100
 ```
 
-Choose the `--kind` value that matches the input folder.
+Choose the `--kind` value that matches your folder.
 
 | Kind | Dataset | Initial thermo blocks |
 | --- | --- | --- |
@@ -121,7 +116,7 @@ includes vacuum. The numerical table retains the historical column names.
 The scripts in the case folders use the same Python package.
 Running `analyze_stability.py` replaces its three output files.
 Running `analyze_surface_layers.py` adds another report to each text file.
-Use the commands above with distinct output paths to keep separate copies.
+I use the commands above when I want to keep separate copies.
 
 ## Use the Python API
 
@@ -142,14 +137,14 @@ value should match `lattice_mean_angstrom` in `runs/selected-tic.json`.
 
 ## For contributors
 
-The functions in `src/ticn_analysis/analysis.py` return results without
-printing or writing files. The command reads inputs and saves reports.
-The original sampling rules are in `legacy.py`. For surface rippling,
-`layers.py` selects the files and `analysis.py` calculates the mean height
-and spread for each group of atoms.
+I keep the calculations in `src/ticn_analysis`. The functions return results
+without printing or writing files. The command reads inputs and saves reports.
+I keep the original sampling rules in `legacy.py`. For surface rippling,
+`layers.py` selects the coordinate files and `analysis.py` calculates the
+mean height and spread for each group of atoms.
 
 Install the development tools in the active environment before running these
-checks. The last command builds a wheel, an installable package for the
+checks. The last command builds a wheel, a file you can use to install the
 Python code. The simulation data stays in the repository.
 
 ```bash
@@ -161,15 +156,15 @@ MPLBACKEND=Agg python -m unittest discover -s tests -v
 python -m pip wheel --no-deps --wheel-dir dist .
 ```
 
-The package uses mypy in strict mode with an exception for missing
-Matplotlib type information. Tests write to temporary folders and leave
-the archived results unchanged. GitHub runs the same checks on Python
-3.10 and 3.12. The archive tests check reproducibility, while independent
-numerical examples check the arithmetic.
+I use mypy in strict mode for the package. I allow missing type information for Matplotlib.
+Tests use temporary output
+locations and do not rerun simulations or modify archived results. The CI workflow
+runs the same checks on Python 3.10 and 3.12. Keep both archive regression tests
+and independent numerical tests. I use the first group to check reproducibility and the second to check the arithmetic.
 
-JSON reports list the input paths and SHA-256 checksums, analysis settings,
-and versions of Python, the package, NumPy and Matplotlib. For surface
-energy, the report records the command-line inputs in the settings.
+JSON reports contain input SHA-256 hashes, paths, analysis settings, package and
+Python versions, and the versions of NumPy and Matplotlib. Surface-energy inputs are
+values you enter on the command line. I record them in the report settings.
 
 ## Save the workbook comparison
 
@@ -181,7 +176,7 @@ python -m ticn_analysis.workbook 'Tablitas de datos_3.xlsx' > runs/workbook-audi
 This saves a new copy of the [224-cell report](../provenance/workbook-audit.json).
 The shell replaces any report with the same name in `runs/`. The command
 reads the values saved in Excel and leaves the workbook unchanged.
-The [research data guide](research-data.md) explains the fields and walks
+My [research data guide](research-data.md) explains the fields and walks
 through the calculations for TiC.
 
 [All guides](README.md) · [Repository guide](../README.md)

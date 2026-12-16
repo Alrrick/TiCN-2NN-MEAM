@@ -1,7 +1,7 @@
-# Check the Python results
+# Check your Python results
 
-The tests check that Python reads the files correctly and reproduces
-the saved calculations. Follow the [Python setup](getting-started.md)
+I use these tests to check that Python reads the files correctly and
+repeats the saved calculations. Follow the [Python setup](getting-started.md)
 and run this command from the repository root with the environment active.
 
 ```bash
@@ -10,11 +10,12 @@ MPLBACKEND=Agg python -m unittest discover -s tests -v
 
 Look for `OK` at the end. If a test fails, start with the file or value
 named in its message. The tests read saved data and run small calculations.
-Evaluating the physical model also requires comparison with experiments.
+They cannot tell you whether the simulated material behaves like a real sample.
 
-## Checks after code changes
+## If you change the code
 
-Ruff checks formatting and common coding errors. Mypy checks data types. Install the extra tools before running these checks.
+I also check formatting, possible coding errors and how the code uses data
+types. Install the extra tools before running these checks.
 
 ```bash
 python -m pip install -c requirements-lock.txt -e '.[dev]'
@@ -23,16 +24,16 @@ ruff format --check .
 mypy
 ```
 
-## What the tests compare
+## What I compare
 
 | Check | Evidence |
 | --- | --- |
 | Original calculations | All 30 stability cases across 300 K, 1 K, and four surface datasets match the corrected source scripts. |
 | Saved stability tables | Original-script calculations match all six supplied `Resultados.txt` tables exactly. |
 | Layer positions | All eight TiC/TiN layers match the corrected source script's six reported quantities. |
-| Workbook calculations | The tests check the values, cell addresses, source files and comparison results for all 224 entries in the [saved report](../provenance/workbook-audit.json). |
+| Workbook calculations | I check the values, cell addresses, source files and comparison results for all 224 entries in the [saved report](../provenance/workbook-audit.json). |
 | Elastic evidence | Four properties for each of 14 saved runs and 20 workbook averages are compared. |
-| Source integrity | The tests compare each public file in the inventory with its original SHA-256 checksum. |
+| Source integrity | I compare each public file in the inventory with its original SHA-256 checksum. |
 | Potential consistency | All 35 case copies agree with both corrected root potential files. |
 | LAMMPS inputs | Referenced structures and include/jump targets exist. Bulk temperature declarations match their dataset. |
 | Log completeness | All 30 primary thermo logs parse completely and contain a final wall-time marker. |
@@ -40,13 +41,13 @@ mypy
 | Independent calculations | Hand-calculated means, sample SDs, rippling, surface energies, and translation invariance. |
 | Malformed inputs | Synthetic truncated/empty logs, invalid values/species, geometry and sampling bounds. |
 
-The expected values in `tests/legacy_reference.json` come from running
-the original scripts in temporary folders. The process intercepted the
-final `exit()` call and left the original inputs and workbook intact.
-The `.py.txt` files preserve the scripts. The comparison results and file
-checksums appear in `provenance/reference-generation.json`.
+I ran the original scripts in temporary folders to create the expected
+values in `tests/legacy_reference.json`. I intercepted the final `exit()`
+call and kept the original inputs and workbook intact. The files ending
+in `.py.txt` preserve those scripts. I record the comparisons and file
+checksums in `provenance/reference-generation.json`.
 
-Use the [research data guide](research-data.md) to trace individual results
+I use the [research data guide](research-data.md) to trace individual results
 to the workbook. The tests repeat the analysis of saved files. GitHub runs
 them and builds the Python package on Python 3.10 and 3.12.
 

@@ -1,24 +1,24 @@
 # C · TiC₀.₅N₀.₅ on (110)
 
-The model uses a slab of **4,608 atoms** for this (110) surface (nominal `x = 0.5`).
-The simulation heats the slab from 1 to 50 K, cools it to 1 K and holds it there for 5 ps.
+I used a slab of **4,608 atoms** for this (110) surface (nominal `x = 0.5`).
+I heated it from 1 to 50 K, cooled it back to 1 K and held it there for 5 ps.
 
 In the [workbook](../../../Tablitas%20de%20datos_3.xlsx), open `Energias Superficiales`. F42 and F43 hold
 the total slab energies before and after relaxation. C42 gives the bulk
-reference per atom. The calculation uses the area in J43 for the relaxed surface.
+reference per atom. I used the area in J43 for the relaxed surface.
 
 | Table 7 | Cell | Surface energy (J/m²) |
 | --- | --- | --- |
 | Relaxed | M43 | 3.293 |
 | Unrelaxed | M42 | 8.946 |
 
-The researchers inspected the slab by hand in OVITO. The [worked example](../../../docs/research-data.md#follow-one-surface-result)
-shows how the workbook converts total energies to energy per unit area.
+I used OVITO to examine the slab by hand. The [worked example](../../../docs/research-data.md#follow-one-surface-result)
+shows how I converted the total energies to energy per unit area.
 
 ## Read or repeat this run
 
-- The [simulation log](temp_v1.log) supplies the readings for the [five-composition analysis](../README.md).
-- The [LAMMPS input](temp_code.inp) reads [Ti(C0.5,N0.5)_surf110_v1.data](Ti%28C0.5%2CN0.5%29_surf110_v1.data).
+- [Simulation log](temp_v1.log) contains the readings I used for the [five-composition analysis](../README.md).
+- [LAMMPS instructions](temp_code.inp) read [Ti(C0.5,N0.5)_surf110_v1.data](Ti%28C0.5%2CN0.5%29_surf110_v1.data).
 - [TiCN.meam](TiCN.meam) and [library.meam](library.meam) define how the atoms interact.
 
 To repeat this run, copy the input, structure and both potential files into a

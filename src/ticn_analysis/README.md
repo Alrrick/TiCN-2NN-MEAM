@@ -1,8 +1,8 @@
-# How the package analyzes simulation files
+# How I analyze the simulation files
 
-To follow a calculation, start with the [command examples](../../docs/python-package.md).
+To follow a calculation, start with the [command you run](../../docs/python-package.md).
 For example, `ticn-analyze bulk` reads tables from a LAMMPS log, selects
-the requested rows, calculates a lattice parameter for each row and
+the rows you request, calculates a lattice parameter for each row and
 saves the mean and spread in a JSON file.
 
 | Step | Python files |
