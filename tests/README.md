@@ -13,8 +13,7 @@ can run them without LAMMPS.
 
 | Test file | What I check |
 | --- | --- |
-| [test_analysis.py](test_analysis.py) | Bulk results and incomplete logs |
-| [test_core.py](test_core.py) | File formats, numerical examples, all 30 thermal and slab runs and eight layers |
+| [test_core.py](test_core.py) | Log parsing, numerical examples, all six saved tables, 30 simulations and eight layers |
 | [test_cli.py](test_cli.py) | Command options, reports and protection against overwriting input files |
 | [test_migration.py](test_migration.py) | Original files, potential copies, LAMMPS inputs, log completion and workbook cells |
 

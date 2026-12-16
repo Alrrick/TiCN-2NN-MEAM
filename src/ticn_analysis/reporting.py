@@ -15,7 +15,7 @@ def provenance(paths: list[Path], settings: dict[str, Any]) -> dict[str, Any]:
     return {
         "analysis_version": __version__,
         "python": platform.python_version(),
-        "dependencies": {name: version(name) for name in ("numpy", "matplotlib", "scipy")},
+        "dependencies": {name: version(name) for name in ("numpy", "matplotlib")},
         "settings": settings,
         "inputs": [
             {"path": str(path.resolve()), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}

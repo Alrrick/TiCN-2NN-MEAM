@@ -12,17 +12,7 @@ for parent in Path(__file__).resolve().parents:
         sys.path.insert(0, str(parent / "src"))
         break
 
-from ticn_analysis.legacy import analyze_folder as _analyze_folder  # noqa: E402
-from ticn_analysis.legacy import data_reader as _data_reader  # noqa: E402
 from ticn_analysis.legacy import run_stability  # noqa: E402
-
-
-def data_reader(archive_name, curve_number=3):
-    return _data_reader(archive_name, curve_number)
-
-
-def analyze_folder(folder_name, archive_name):
-    return _analyze_folder(folder_name, archive_name, block_count=2)
 
 
 def analyze_stability():

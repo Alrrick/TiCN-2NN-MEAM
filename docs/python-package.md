@@ -139,9 +139,9 @@ value should match `lattice_mean_angstrom` in `runs/selected-tic.json`.
 
 I keep the calculations in `src/ticn_analysis`. The functions return results
 without printing or writing files. The command reads inputs and saves reports.
-I keep the original sampling rules in `legacy.py`. The optional fits in
-`legacy_helpers.py` need files missing from the archive. I corrected the
-optional rippling helper so it reports the spread for the right atom group.
+I keep the original sampling rules in `legacy.py`. For surface rippling,
+`layers.py` selects the coordinate files and `analysis.py` calculates the
+mean height and spread for each group of atoms.
 
 Install the development tools in the active environment before running these
 checks. The last command builds a wheel, a file you can use to install the
@@ -156,13 +156,14 @@ MPLBACKEND=Agg python -m unittest discover -s tests -v
 python -m pip wheel --no-deps --wheel-dir dist .
 ```
 
-I use mypy in strict mode for the package. I allow missing type information for Matplotlib and SciPy. Tests use temporary output
+I use mypy in strict mode for the package. I allow missing type information for Matplotlib.
+Tests use temporary output
 locations and do not rerun simulations or modify archived results. The CI workflow
 runs the same checks on Python 3.10 and 3.12. Keep both archive regression tests
 and independent numerical tests. I use the first group to check reproducibility and the second to check the arithmetic.
 
 JSON reports contain input SHA-256 hashes, paths, analysis settings, package and
-Python versions, and NumPy/SciPy/Matplotlib versions. Surface-energy inputs are
+Python versions, and the versions of NumPy and Matplotlib. Surface-energy inputs are
 values you enter on the command line. I record them in the report settings.
 
 ## Save the workbook comparison

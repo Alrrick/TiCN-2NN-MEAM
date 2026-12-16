@@ -43,8 +43,7 @@ python -m pip install -c requirements-lock.txt -r requirements.txt
 
 I use a **virtual environment**, named `.venv`, to keep this project's Python
 packages together. The last line installs the local `ticn-analysis` package and its tested
-dependencies, including NumPy for calculations, SciPy for optional historical fits, and
-Matplotlib for plots. You need internet access for this step.
+dependencies, including NumPy for calculations and Matplotlib for plots. You need internet access for this step.
 
 ### 3. Run the analysis
 
@@ -136,7 +135,7 @@ and legacy commands, the Python API, and development checks.
 | --- | --- |
 | `python3: command not found` | Install Python 3.10 or newer, then open a new terminal. |
 | `No module named venv` or an `ensurepip` error | Install your system's Python venv support, then repeat step 2. |
-| `No module named numpy`, `scipy`, or `matplotlib` | Activate `.venv` and repeat the package-install command from the root. |
+| `No module named numpy` or `matplotlib` | Activate `.venv` and repeat the package-install command from the root. |
 | `No such file or directory` | Check your current folder with `pwd`. Run the first analysis from `Temp_Stab`. |
 | No plot window appears | With `MPLBACKEND=Agg`, open the saved PNG yourself. |
 | `incomplete thermo block` | Check that your simulation finished writing the log. |

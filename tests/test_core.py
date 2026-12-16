@@ -12,9 +12,8 @@ from pathlib import Path
 from ticn_analysis.analysis import bulk_statistics, layer_statistics, surface_energy
 from ticn_analysis.cases import LEGACY_CASES
 from ticn_analysis.io import read_coordinates, read_thermo
-from ticn_analysis.layers import analyze_layer, layer_paths
+from ticn_analysis.layers import analyze_all_layers, analyze_layer, layer_paths
 from ticn_analysis.legacy import legacy_statistics
-from ticn_analysis.legacy_helpers import analyze_rippling
 from ticn_analysis.models import Sampling, ThermoBlock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +54,14 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(len(self.read(text, max_blocks=1)), 1)
         with self.assertRaisesRegex(ValueError, "incomplete thermo block 2"):
             self.read(text)
+
+    def test_missing_second_block(self):
+        with self.assertRaisesRegex(ValueError, "missing thermo block 2"):
+            self.read("Step Volume\n0 64\nLoop time done\n", max_blocks=2)
+
+    def test_truncated_second_block(self):
+        with self.assertRaisesRegex(ValueError, "incomplete thermo block 2"):
+            self.read("Step Volume\n0 64\nLoop time done\nStep Volume\n0 125\n", max_blocks=2)
 
     def test_coordinate_whitespace_and_validation(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -138,15 +145,16 @@ class NumericalTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 surface_energy(**(inputs | change))
 
-    def test_optional_rippling_reports_anion_spread(self):
+    def test_layer_report_keeps_species_spreads_separate(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory) / "material"
-            folder.mkdir()
-            for index in range(1, 5):
-                (folder / f"r{index}data.txt").write_text("h\nh\n1 1\n1 3\n2 4\n2 8\n")
+            for name in ("z1", "z2", "z3", "z4"):
+                (folder / name).mkdir(parents=True)
+                (folder / name / f"{name}_400.dat").write_text("h\nh\n1 1\n1 3\n2 4\n2 8\n")
             with contextlib.redirect_stdout(io.StringIO()):
-                analyze_rippling(str(folder))
-            report = Path(str(folder) + "result.txt").read_text()
+                analyze_all_layers(str(folder), 400, 401, 1)
+            report = (folder.parent / "materialresult.txt").read_text()
+            self.assertEqual(report.count(f"z_ti: 2.0 {math.sqrt(2)}"), 4)
             self.assertEqual(report.count(f"z_xs: 6.0 {math.sqrt(8)}"), 4)
 
 
@@ -154,6 +162,22 @@ class ArchiveRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reference = json.loads((ROOT / "tests/legacy_reference.json").read_text())
+
+    def test_all_saved_tables(self):
+        for profile in LEGACY_CASES.values():
+            directory = ROOT / profile.directory
+            rows = (directory / "Resultados.txt").read_text().replace(",", ".").splitlines()[1:]
+            cases = sorted(directory.glob("*-Ti(*)"))
+            self.assertEqual(len(rows), 5)
+            for case, row in zip(cases, rows, strict=True):
+                with self.subTest(case=case):
+                    result = legacy_statistics(
+                        case / "temp_v1.log", block_count=profile.block_count
+                    )
+                    for value, expected in zip(
+                        result.legacy_values(), row.split()[1:], strict=True
+                    ):
+                        self.assertAlmostEqual(value, float(expected), places=9)
 
     def test_all_archived_stability_cases(self):
         for script, cases in self.reference.items():

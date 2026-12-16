@@ -16,7 +16,6 @@ saves the mean and spread in a JSON file.
 | Recreate the sampling choices for each dataset | [cases.py](cases.py) and [legacy.py](legacy.py) |
 | Compare calculations with saved Excel cells | [workbook.py](workbook.py) |
 
-I kept the older histogram functions in [legacy_helpers.py](legacy_helpers.py).
 For the supplied atomic coordinates, use the [layer command](../../docs/python-package.md#analyze-layer-exports).
 See the [tests](../../tests/README.md) for small examples with known answers.
 

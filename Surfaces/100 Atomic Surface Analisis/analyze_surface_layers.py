@@ -11,15 +11,7 @@ for parent in Path(__file__).resolve().parents:
         sys.path.insert(0, str(parent / "src"))
         break
 
-from ticn_analysis.layers import analyze_all_layers, read_layer_info  # noqa: E402, F401
-from ticn_analysis.legacy_helpers import (  # noqa: E402, F401
-    analyze_rippling,
-    analyze_rippling_coordinates,
-    gauss,
-    layer_analysis_basic,
-    read_two_columns,
-    surface_analysis,
-)
+from ticn_analysis.layers import analyze_all_layers  # noqa: E402
 
 if __name__ == "__main__":
     print("Legacy analysis: historical width-error formula; reports append to existing files.")

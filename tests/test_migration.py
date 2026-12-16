@@ -1,13 +1,14 @@
 """Verify the corrected archive, source provenance, and workbook relationships."""
 
 import hashlib
-import importlib.util
 import json
 import math
 import re
+import runpy
 import unittest
 from dataclasses import asdict
 from pathlib import Path
+from unittest.mock import patch
 
 from ticn_analysis.cases import LEGACY_CASES, resolve_legacy_kind
 from ticn_analysis.io import read_thermo
@@ -52,15 +53,16 @@ class CorrectedArchiveTests(unittest.TestCase):
 
     def test_case_configuration_and_wrappers_match_original_scripts(self):
         evidence = json.loads((ROOT / "provenance/reference-generation.json").read_text())["cases"]
-        for case in LEGACY_CASES.values():
+        for kind, case in LEGACY_CASES.items():
             path = ROOT / case.directory / "analyze_stability.py"
             key = str(path.relative_to(ROOT))
             with self.subTest(case=case.directory):
                 self.assertEqual(case.block_count, evidence[key]["block_count"])
-                spec = importlib.util.spec_from_file_location("case_wrapper", path)
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                self.assertEqual(module.data_reader.__defaults__[0] - 1, case.block_count)
+                with patch("ticn_analysis.legacy.run_stability") as run, patch("builtins.print"):
+                    runpy.run_path(str(path), run_name="__main__")
+                run.assert_called_once_with(
+                    Path.cwd(), Path.cwd(), kind=kind, overwrite=True, show=True
+                )
 
     def test_complete_thermo_logs_and_bulk_temperature_inputs(self):
         for kind, profile in LEGACY_CASES.items():
