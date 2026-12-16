@@ -1,20 +1,22 @@
 # Bulk crystals at 1 K for the surface study
 
-I simulated the interior of each B1 crystal at 1 K to compare it with
-a [slab of the same composition](../Surfaces/README.md). In Section 4.3,
-I calculated the energy cost of exposing a crystal face. Equation 6 uses
-the energy **per atom in the bulk** and the **total energy of the slab**.
+We simulated the interior of each cubic B1 crystal at 1 K to compare it
+with a [slab of the same composition](../Surfaces/README.md). This
+comparison lets us estimate the energy cost of exposing a crystal face.
+In Section 4.3, we use the energy **per atom in the bulk** and the
+**total energy of the slab** in Equation 6.
 
-These runs use 8 × 8 × 8 cubic cells with periodic boundaries in all
-three directions. Each archived input minimizes the energy and runs two
-stages of 50 picoseconds each at 1 K with a pressure target of 0 bar.
 For Table 5 and Figs. 2–3, use the [300 K simulations](../Temp_Stab/README.md).
 
 ## Compare the five compositions
 
-I calculated the lattice parameter `a`, the side length of one cubic cell,
-from the volume of the box. The energy covers all 4,096 atoms. The numbers
-below come from the saved logs. The cell addresses refer to
+We used 8 × 8 × 8 cubic cells with periodic boundaries in all three
+directions. The archived inputs minimize the energy and run two stages
+of 50 picoseconds each at 1 K with a pressure target of 0 bar.
+
+I calculated the lattice parameter `a` from the box volume. The potential
+energy below covers all 4,096 atoms. You can use the log links to inspect
+the readings and the cell addresses to find the bulk entries in
 `Energias Superficiales` in the [workbook](../Tablitas%20de%20datos_3.xlsx).
 
 | Case | x | LAMMPS | a (Å) | Potential energy (eV) | Cells |
@@ -39,11 +41,11 @@ MPLBACKEND=Agg ticn-analyze legacy 'Temp_Stab_1K' \
 ```
 
 Open `runs/plot-bulk-1k/lattice_parameter.png`. The same folder holds
-`results.txt` and `provenance.json`. Compare them with my [saved table](Resultados.txt)
+`results.txt` and `provenance.json`. You can compare the results with my [saved table](Resultados.txt)
 and [original plot](param_red.png). The table uses a decimal comma.
 
-My [analysis script](analyze_stability.py) joins the first 2 tables
-in each log, starting with energy minimization. It skips the first 150
+In my [analysis script](analyze_stability.py), I joined the first 2 tables
+in each log, starting with energy minimization. I skipped the first 150
 rows and the last row of that combined table. The final 50 ps stage falls
 outside this selection. The [Python guide](../docs/python-package.md#reproduce-historical-analysis) explains the settings.
 

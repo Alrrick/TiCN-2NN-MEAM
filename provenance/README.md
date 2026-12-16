@@ -1,8 +1,13 @@
 # Where the data and scripts came from
 
-I kept these records so you can trace the research files and check what the
-English Python scripts reproduce. For a specific number in the paper,
-start with the [worked examples](../docs/research-data.md).
+I kept the original scripts and a record of each file so you can trace
+the results back to the data we used in the paper. When I translated the
+scripts into English, I checked the calculations against the original
+outputs.
+
+To follow a published value through the workbook, start with the
+[worked examples](../docs/research-data.md). To check a particular file
+or calculation, use the records below.
 
 | Record | How to use it |
 | --- | --- |

@@ -1,8 +1,8 @@
 # Original Python scripts
 
-I kept the original scripts as `.py.txt` files for comparison. Choose
-**Original** to read a script or **Current analysis** for the input files
-and instructions to run the English version.
+I kept the original analysis scripts as `.py.txt` files so you
+can compare the calculations with the English versions. Select **Original**
+to read a script or **Current analysis** to run it with the saved data.
 
 | Dataset | Saved script | Working guide |
 | --- | --- | --- |

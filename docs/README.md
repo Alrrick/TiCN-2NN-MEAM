@@ -1,13 +1,12 @@
 # Using the Ti–C–N potential and checking the paper’s results
 
-I use the same [2NN MEAM parameters](../README.md#use-the-potential-in-lammps)
-for TiC, TiN and the mixtures in between. To try the model in LAMMPS,
-start with the [300 K TiC simulation](reproduction.md#run-a-bulk-tic-simulation-at-300-k).
+My coauthors and I used the same [2NN MEAM parameters](../README.md#use-the-potential-in-lammps)
+for TiC, TiN and the three intermediate compositions. I organized these
+guides around three ways you can use the repository.
 
-If you have the paper open, use the [research data guide](research-data.md)
-to trace a table entry back to its inputs. To explore the saved results
-with Git and Python, [plot the lattice parameter](getting-started.md)
-for the five compositions in Fig. 2.
+- To follow a result in the paper, start with the [research data guide](research-data.md).
+- To work with the saved logs, [plot the lattice parameter](getting-started.md) for the five compositions in Fig. 2. You only need Git and Python for this example.
+- To run LAMMPS with the potential, start with the [300 K TiC simulation](reproduction.md#run-a-bulk-tic-simulation-at-300-k).
 
 | Goal | Guide |
 | --- | --- |
@@ -18,7 +17,7 @@ for the five compositions in Fig. 2.
 | Check the results after editing the code | [Validation](validation.md) |
 | Design a study for another material | [Choosing a potential and testing a new system](other-materials.md) |
 
-I start the commands in the repository root, the folder that contains
+I start each example in the repository root, the folder that contains
 `TiCN.meam` and `pyproject.toml`. Keep each new simulation in its own
 folder under `runs/` to preserve the saved logs.
 

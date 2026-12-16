@@ -21,38 +21,42 @@ and **[library.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/mai
 
 ## How we developed and tested the potential
 
-An interatomic potential describes how atoms interact. We used the second
-nearest neighbor modified embedded atom method (2NN MEAM). We started with
+We used the second nearest neighbor modified embedded atom method
+(2NN MEAM) to describe how the atoms interact. We started with
 [Kim and Lee’s Ti–C and Ti–N potentials](https://doi.org/10.1016/j.actamat.2008.03.027)
-and adjusted them using published values for the size of the repeating
-crystal cell (lattice parameter) and its resistance to compression (bulk modulus).
+and adjusted them using published values for the lattice parameter
+(the side length of a cubic cell) and the bulk modulus (resistance to
+compression).
 
-To describe the C–N interaction, we used density functional theory (DFT)
-to calculate energies from the electronic structure. We refined the fit
-using [formation energies for a C–N pair and two defects in diamond](docs/research-data.md#find-the-cn-reference-calculations).
+To describe the C–N interaction, we calculated energies using density
+functional theory (DFT). We refined the fit using
+[formation energies for a C–N pair and two defects in diamond](docs/research-data.md#find-the-cn-reference-calculations).
 We also accounted for how a third atom affects the interaction between
 two neighbours.
 
-We tested the same parameters at **five compositions** in the cubic B1
-structure, the arrangement of atoms found in rock salt. Our calculated
-lattice parameters and elastic properties agreed with published
-measurements and first-principles calculations. For example, at 300 K we
-obtained a lattice parameter of **4.326 Å for TiC**, within the experimental
-range of 4.325–4.3274 Å in Table 5. The earlier Ti–C potential gave 4.420 Å.
+We tested the potential at **five compositions** in the cubic B1 structure,
+also known as the rock salt structure. Our lattice parameters and elastic
+properties agreed with published measurements and first-principles
+calculations. For TiC at 300 K, we obtained **4.326 Å**, within the
+experimental range of 4.325–4.3274 Å in Table 5. The earlier Ti–C
+potential gave 4.420 Å.
 
-We calculated the formation enthalpy of each composition and the surface
-energies of the (100), (110) and (111) faces. On TiC and TiN (100), we
-also measured **rippling**, the difference in mean height between titanium
-atoms and their carbon or nitrogen neighbours in the same layer.
+For each composition, we calculated the formation enthalpy and the
+surface energies of the (100), (110) and (111) faces. On the (100) faces
+of TiC and TiN, we also measured **rippling**, the difference in mean
+height between titanium atoms and their carbon or nitrogen neighbours
+in the same layer.
 
-These results support using the potential to interpret experiments on
-bulk crystals and their surfaces. We also proposed using it in future
-studies of thermal properties at room temperature and above.
+Our results support using the potential to interpret experiments on bulk
+crystals and their surfaces. In the paper, we also proposed studying
+thermal properties at room temperature and above as a next step.
 
 ## Find a result from the paper
 
-Open the [Excel workbook](Tablitas%20de%20datos_3.xlsx) in Excel or LibreOffice Calc.
-I kept the original worksheet names so you can find each calculation.
+I organized the files by the property we studied. Use the table below
+to go from a figure or table in the paper to its simulation files and
+calculations. You can open the [workbook](Tablitas%20de%20datos_3.xlsx)
+in Excel or LibreOffice Calc. I kept the original worksheet names.
 
 | In the paper | What we calculated or used | Files and worksheet |
 | --- | --- | --- |
@@ -66,9 +70,9 @@ I kept the original worksheet names so you can find each calculation.
 | Eq. 6 and Table 7 | Surface energies before and after relaxation | [Three crystal faces and two (111) terminations](Surfaces/README.md) · `Energias Superficiales`, column M |
 | Fig. 5 and Table 8 | Rippling and layer spacing on TiC and TiN (100) | [TiC and TiN layers](Surfaces/100%20Atomic%20Surface%20Analisis/README.md) · `SupAnalys` |
 
-I used Python to read the LAMMPS logs. I examined the surfaces by hand in
-OVITO and combined the measurements in Excel. The [research data guide](docs/research-data.md)
-walks through the calculations cell by cell.
+I used Python to read the LAMMPS logs, inspected the surfaces by hand in
+OVITO and completed the calculations in Excel. In the [research data guide](docs/research-data.md),
+I trace individual TiC results from the simulation files to the workbook cells.
 
 ## Choose a composition
 
@@ -86,9 +90,10 @@ the repository.
 | D · TiC₀.₂₅N₀.₇₅ | 0.25 | [300 K](Temp_Stab/D-Ti%28C0.25%2CN0.75%29/README.md) | [1 K](Temp_Stab_1K/D-Ti%28C0.25%2CN0.75%29/README.md) | [Elastic](Elastic/D-Ti%28C0.25%2CN0.75%29/README.md) |
 | E · TiN | 0 | [300 K](Temp_Stab/E-Ti%28C0.0%2CN1.0%29/README.md) | [1 K](Temp_Stab_1K/E-Ti%28C0.0%2CN1.0%29/README.md) | [Elastic](Elastic/E-Ti%28C0.0%2CN1.0%29/README.md) |
 
-For [surface simulations](Surfaces/README.md), choose both a composition and a crystal face.
-I calculated stiffness separately by stretching and shearing a crystal after
-minimizing its energy. The temperatures above refer to the bulk simulations.
+For [surface simulations](Surfaces/README.md), choose a composition and
+a crystal face. The temperatures in the table apply to the bulk simulations.
+We calculated stiffness separately by stretching and shearing crystals
+after minimizing their energy.
 
 ## Use the potential in LAMMPS
 
@@ -96,8 +101,8 @@ Keep [library.meam](library.meam) and [TiCN.meam](TiCN.meam)
 in the same run folder. The library describes the individual elements.
 The potential file specifies how they interact in the Ti–C–N system.
 
-These lines belong in a LAMMPS input file. Set the units before reading the
-structure and the pair settings after reading it.
+In your LAMMPS input, set the units before reading the structure.
+Then specify the pair style and coefficients.
 
 ```text
 units metal
@@ -123,7 +128,9 @@ A. Araya-Barr, G. García, I. Arias-Camacho, C. Espinoza, Byeong-Joo Lee and
 E. Ramos-Moore. [Second nearest neighbor modified embedded atom method interatomic potentials for TiCₓN₁₋ₓ ternary systems](https://doi.org/10.1016/j.commatsci.2023.112615).
 *Computational Materials Science* **231** (2024), 112615.
 
-If you use this work, please cite the paper. I include [citation metadata](CITATION.cff)
-for reference managers. I kept the credits in adapted files. I have yet to
-choose a reuse license. The publisher PDF, large trajectories and compiled
-LAMMPS programs stay outside Git.
+If you use the potential, code or data, please cite our paper. I included
+[citation metadata](CITATION.cff) for reference managers.
+
+I retained the original credits in adapted files. I have not selected a
+reuse license. The publisher PDF, large trajectories and compiled LAMMPS
+programs remain outside Git.

@@ -1,20 +1,24 @@
 # Energy of the carbon- or nitrogen-terminated (111) surface
 
-I use X for the atoms in the outermost layer. X is carbon in TiC,
-nitrogen in TiN and a mixture of both in the three intermediate cases.
-For TiC, Table 7 gives **2.340 J/m²** for the relaxed C termination and
+I use X to identify the atoms exposed on this (111) face. For TiC, X
+means carbon. For TiN, it means nitrogen. In the three intermediate
+compositions, the outer layer contains both elements.
+
+For TiC, we obtained **2.340 J/m²** for the relaxed C termination and
 **6.280 J/m²** for the [relaxed Ti termination](../1k%20%28111%29%20Ti/README.md).
 
-The archived LAMMPS inputs first minimize the energy of each slab.
-They then heat it from 1 to 50 K over 20 picoseconds, cool it to 1 K
-over 20 picoseconds and hold it at 1 K for 5 picoseconds. I controlled
-pressure along x and y and left space for vacuum along z.
+After minimizing the slab energy, we heated the slab from 1 to 50 K
+over 20 picoseconds, cooled it to 1 K over the next 20 picoseconds and
+held it there for 5 picoseconds. We controlled pressure along x and y
+and kept the box length along z fixed.
 
 ## Read Table 7
 
-These are surface energies in J/m² from `Energias Superficiales` in the
-[workbook](../../Tablitas%20de%20datos_3.xlsx). Select a case for its starting structure and calculation.
-The [surface guide](../README.md) explains how I used OVITO and Excel.
+I calculated the energies below in `Energias Superficiales` in the
+[workbook](../../Tablitas%20de%20datos_3.xlsx). Both energy columns use J/m².
+Choose a case to inspect the starting structure, or open the log to see
+the energy readings. The [surface guide](../README.md) explains how I
+used OVITO and Excel.
 
 | Case | x | LAMMPS | Unrelaxed | Relaxed | Cells |
 | --- | --- | --- | --- | --- | --- |
@@ -24,11 +28,12 @@ The [surface guide](../README.md) explains how I used OVITO and Excel.
 | [D · TiC₀.₂₅N₀.₇₅](D-Ti%28C0.25%2CN0.75%29/README.md) | 0.25 | [Log](D-Ti%28C0.25%2CN0.75%29/temp_v1.log) | 8.247 | 4.350 | M87:M88 |
 | [E · TiN](E-Ti%28C0.0%2CN1.0%29/README.md) | 0 | [Log](E-Ti%28C0.0%2CN1.0%29/temp_v1.log) | 5.227 | 5.098 | M90:M91 |
 
-I calculated the surface energies in Excel using the area of one face
-and the bulk energy per atom. The Python script plots a length calculated
-from the entire box volume, including the vacuum.
-
 ## Plot the simulation box size
+
+You can use the Python script to examine how the box size changes with
+composition. The plotted length comes from the full box volume, including
+the vacuum. For the surface energies above, I used the area of one face
+and the bulk energy per atom in Excel.
 
 First [set up Python](../../docs/getting-started.md), then run this command from the repository root.
 
@@ -38,11 +43,11 @@ MPLBACKEND=Agg ticn-analyze legacy 'Surfaces/1k (111) X' \
 ```
 
 Open `runs/plot-surface-111-x/lattice_parameter.png`. The same folder holds
-`results.txt` and `provenance.json`. Compare them with my [saved table](Resultados.txt)
+`results.txt` and `provenance.json`. You can compare the results with my [saved table](Resultados.txt)
 and [original plot](param_red.png). The table uses a decimal comma.
 
-My [analysis script](analyze_stability.py) joins the first 2 tables
-in each log, starting with energy minimization. It skips the first 150
+In my [analysis script](analyze_stability.py), I joined the first 2 tables
+in each log, starting with energy minimization. I skipped the first 150
 rows and the last row of that combined table. The final 5 ps stage falls
 outside this selection. The [Python guide](../../docs/python-package.md#reproduce-historical-analysis) explains the settings.
 

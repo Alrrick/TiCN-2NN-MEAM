@@ -1,27 +1,27 @@
 # Lattice parameter and formation enthalpy at 300 K
 
-I used these simulations to test how well the Ti–C–N potential describes
-the interior of a cubic B1 crystal. Table 5 reports two quantities for
-each composition. Fig. 2 shows the lattice parameter, the side length of
-one cubic cell. Fig. 3 shows the formation enthalpy per atom relative to
-the elements.
+We used these simulations to calculate the lattice parameter and formation
+enthalpy of five TiCₓN₁₋ₓ compositions at 300 K. You can follow both
+calculations in Table 5 and compare them with the published measurements
+and first-principles calculations cited there.
 
-At 300 K, the lattice parameter increases from **4.244 Å for TiN** to
-**4.326 Å for TiC**. For the crystal with equal amounts of carbon and
-nitrogen, I obtained **4.289 Å**. Table 5 compares these results with
-measurements and first-principles calculations.
-
-I used 8 × 8 × 8 cells with periodic boundaries in all three directions.
-Each archived input minimizes the energy and runs two stages of
-50 picoseconds each at 300 K with a pressure target of 0 bar.
+In Fig. 2, the lattice parameter increases from **4.244 Å for TiN** to
+**4.326 Å for TiC**. For equal amounts of carbon and nitrogen, we obtained
+**4.289 Å**. In Fig. 3, we report the formation enthalpy per atom for
+the same five crystals.
 
 ## Compare the five compositions
 
-I calculated `a` from the box volume. The potential energy is the total for
-all 4,096 atoms. To calculate the formation enthalpy per atom, I used the
-reference energies for bulk titanium, diamond and molecular nitrogen.
-The cell addresses below refer to `bulk a 300k` in the
-[workbook](../Tablitas%20de%20datos_3.xlsx).
+We modeled each crystal with 8 × 8 × 8 cubic B1 cells and periodic
+boundaries in all three directions. The archived inputs minimize the
+energy and run two stages of 50 picoseconds each at 300 K with a
+pressure target of 0 bar.
+
+I calculated the lattice parameter `a` from the box volume. The potential
+energy in the table covers all 4,096 atoms. To calculate the formation
+enthalpy per atom, I used reference energies for bulk titanium, diamond
+and molecular nitrogen. You can find the calculations in `bulk a 300k`
+in the [workbook](../Tablitas%20de%20datos_3.xlsx).
 
 | Case | x | LAMMPS | a (Å) | Potential energy (eV) | Formation enthalpy (eV/atom) | Cells |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,11 +43,11 @@ MPLBACKEND=Agg ticn-analyze legacy 'Temp_Stab' \
 ```
 
 Open `runs/plot-bulk/lattice_parameter.png`. The same folder holds
-`results.txt` and `provenance.json`. Compare them with my [saved table](Resultados.txt)
+`results.txt` and `provenance.json`. You can compare the results with my [saved table](Resultados.txt)
 and [original plot](param_red.png). The table uses a decimal comma.
 
-My [analysis script](analyze_stability.py) joins the first 2 tables
-in each log, starting with energy minimization. It skips the first 150
+In my [analysis script](analyze_stability.py), I joined the first 2 tables
+in each log, starting with energy minimization. I skipped the first 150
 rows and the last row of that combined table. The final 50 ps stage falls
 outside this selection. The [Python guide](../docs/python-package.md#reproduce-historical-analysis) explains the settings.
 

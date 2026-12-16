@@ -1,9 +1,13 @@
 # How I analyze the simulation files
 
-To follow a calculation, start with the [command you run](../../docs/python-package.md).
-For example, `ticn-analyze bulk` reads tables from a LAMMPS log, selects
-the rows you request, calculates a lattice parameter for each row and
-saves the mean and spread in a JSON file.
+I separated the calculations from the code that reads simulation files
+and writes reports. You can use the table below to follow a result from
+a [Python command](../../docs/python-package.md) to the function that
+calculates it.
+
+For example, `ticn-analyze bulk` reads the tables in a LAMMPS log and
+selects the rows you specify. It calculates the lattice parameter for
+each selected row, then saves the mean and standard deviation in a JSON file.
 
 | Step | Python files |
 | --- | --- |

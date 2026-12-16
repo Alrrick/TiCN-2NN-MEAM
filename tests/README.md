@@ -1,15 +1,19 @@
 # Check the analysis against known results
 
-I use small examples with answers I can calculate by hand and saved data
-from the paper. After [setting up Python](../docs/getting-started.md), run
-the tests from the repository root.
+I check the Python analysis in two ways. I use small examples that I can
+solve by hand to check the arithmetic. I then compare the calculations
+with the saved results from the paper.
+
+You can run both sets of tests without installing LAMMPS. After
+[setting up Python](../docs/getting-started.md), run this command from
+the repository root.
 
 ```bash
 MPLBACKEND=Agg python -m unittest discover -s tests -v
 ```
 
-Look for `OK` after the test list. The tests read the saved data, so you
-can run them without LAMMPS.
+Look for `OK` at the end of the test list. If a test fails, use the file
+name in the message to find the corresponding check below.
 
 | Test file | What I check |
 | --- | --- |

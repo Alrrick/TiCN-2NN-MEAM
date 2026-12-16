@@ -1,8 +1,12 @@
 # Heights of Ti and C atoms on TiC (100)
 
-I grouped atoms by layer and type. Each row gives the two mean heights and
-their absolute difference, or rippling, in ångströms (Å). Select a layer
-to see the coordinate files and the command for that layer.
+I measured the heights of Ti and C atoms in four layers near the
+TiC (100) surface. For each layer, I calculated the mean height of each
+element and the absolute difference between those means. We call this
+difference **rippling**.
+
+You can follow the layers from the surface (z1) into the crystal (z4).
+Select a layer to open the coordinate files and repeat the calculation.
 
 | Layer | Ti (Å) | C (Å) | Rippling (Å) | SupAnalys cells |
 | --- | --- | --- | --- | --- |
@@ -11,9 +15,10 @@ to see the coordinate files and the command for that layer.
 | [z3](z3/README.md) | 28.15478 | 28.16481 | 0.01003 | C14:D16 |
 | [z4](z4/README.md) | 25.98625 | 25.98707 | 0.00082 | C19:D21 |
 
-For Table 8, compare z1 and z2 for the first two rippling values.
-Use the full precision in the [saved report](../TiCresult.txt) or the
-[workbook](../../../Tablitas%20de%20datos_3.xlsx) when calculating distances between layers.
+In Table 8, we report the rippling in z1 and z2 as `r1` and `r2`.
+For TiC, I obtained 0.30606 Å in z1 and 0.00658 Å in z2.
+For calculations involving more than one layer, use the full precision
+in the [saved report](../TiCresult.txt) or the [workbook](../../../Tablitas%20de%20datos_3.xlsx).
 
 ## Analyze all four layers
 

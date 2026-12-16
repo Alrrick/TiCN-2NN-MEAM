@@ -1,6 +1,9 @@
 # Elastic properties of D · TiC₀.₂₅N₀.₇₅
 
-I calculated the stiffness of the cubic B1 crystal at `x = 0.25`.
+We calculated how cubic TiC₀.₂₅N₀.₇₅ (`x = 0.25`) responds to small changes in
+volume and shape. You can use the input files and logs for case D to
+trace the results for this B1 crystal to Table 6 and Fig. 4.
+
 The bulk modulus is **272.750 GPa**, or **2.728** in the units of Table 6.
 The three elastic constants are C11 = 537.104 GPa, C12 = 140.537 GPa
 and C44 = 180.329 GPa.
@@ -12,10 +15,12 @@ and C44 = 180.329 GPa.
 | [v3](in_v3.elastic) | [init_v3.mod](init_v3.mod) | [Structure](Ti%28C0.25%2CN0.75%29_v3.data) | [v3 log](Ti%28C0.25%2CN0.75%29_v3.log) | 272.651 |
 | [v4](in_v4.elastic) | [init_v4.mod](init_v4.mod) | [Structure](Ti%28C0.25%2CN0.75%29_v4.data) | [v4 log](Ti%28C0.25%2CN0.75%29_v4.log) | 272.791 |
 
-In `Datos Elásticos` in the [workbook](../../Tablitas%20de%20datos_3.xlsx), rows 20–23 give the bulk
-modulus, C11, C12 and C44 in that order. Columns D–G correspond to v1–v4.
-I averaged the saved values in each row and divided by 100 for column J.
-See J20 for the bulk modulus in Fig. 4.
+You can find the results in `Datos Elásticos` in the [workbook](../../Tablitas%20de%20datos_3.xlsx).
+Rows 20–23 give the bulk modulus, C11, C12 and C44, in that order.
+Columns D–G correspond to v1–v4.
+
+I averaged the four results in each row and divided the mean in GPa by
+100. Column J gives the result in the units of Table 6. Cell J20 gives the bulk modulus plotted in Fig. 4.
 
 ## Run one version
 
