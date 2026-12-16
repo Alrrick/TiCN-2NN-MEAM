@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this potential, code or data, please cite our paper."
+type: software
+title: "2NN MEAM interatomic potential for TiCₓN₁₋ₓ"
+authors:
+  - family-names: Araya-Barr
+    given-names: A.
+repository-code: https://github.com/Alrrick/TiCN-2NN-MEAM
+preferred-citation:
+  type: article
+  title: "Second nearest neighbor modified embedded atom method interatomic potentials for TiCₓN₁₋ₓ ternary systems"
+  authors:
+    - family-names: Araya-Barr
+      given-names: A.
+    - family-names: García
+      given-names: G.
+    - family-names: Arias-Camacho
+      given-names: I.
+    - family-names: Espinoza
+      given-names: C.
+    - family-names: Lee
+      given-names: Byeong-Joo
+    - family-names: Ramos-Moore
+      given-names: E.
+  journal: Computational Materials Science
+  volume: 231
+  year: 2024
+  start: 112615
+  doi: 10.1016/j.commatsci.2023.112615

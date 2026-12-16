@@ -1,0 +1,92 @@
+# 2NN MEAM interatomic potential for TiCₓN₁₋ₓ
+
+[![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.commatsci.2023.112615-blue)](https://doi.org/10.1016/j.commatsci.2023.112615)
+[![Python analysis](https://github.com/Alrrick/TiCN-2NN-MEAM/actions/workflows/python.yml/badge.svg)](https://github.com/Alrrick/TiCN-2NN-MEAM/actions/workflows/python.yml)
+
+I developed this potential with my coauthors to study how replacing nitrogen
+with carbon changes the size, stiffness and surfaces of titanium carbonitride
+crystals. Here I share the model, the LAMMPS simulations and the data behind
+[our paper](https://doi.org/10.1016/j.commatsci.2023.112615).
+
+**[Download the results workbook](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/Tablitas%20de%20datos_3.xlsx)** ·
+**[Make your first plot](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/getting-started.md)** ·
+**[Run a simulation](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/reproduction.md)** ·
+**[Adapt the method to another material](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/other-materials.md)**
+
+## Find a result from the paper
+
+Open the [Excel workbook](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Tablitas%20de%20datos_3.xlsx) in Excel or LibreOffice Calc.
+I kept the original worksheet names so you can find each calculation.
+
+| In the paper | What I measured or used | Files and worksheet |
+| --- | --- | --- |
+| Tables 1–3 | Parameters for the interactions between atoms | [Element library](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/library.meam) and [potential](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/TiCN.meam) |
+| Table 4 | Formation energies used to adjust the C–N interaction | [C–N dimer and defects in diamond](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/research-data.md#find-the-cn-reference-calculations) · `bulk a 300k`, I70, J96 and J110 |
+| Fig. 1, Table 5 and Fig. 2 | Crystal structures and lattice parameter at 300 K | [Bulk simulations](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab/README.md) · `bulk a 300k`, O4:S8 |
+| Table 5 and Fig. 3 | Formation enthalpy at 300 K | [Bulk energies and elemental references](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/research-data.md#follow-one-bulk-result) · `bulk a 300k`, D3:D5 and column I |
+| Table 6 and Fig. 4 | Elastic constants and bulk modulus | [Elastic simulations](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Elastic/README.md) · `Datos Elásticos`, columns D–G and J |
+| Section 4.3 | Bulk crystal at 1 K for the surface study | [Low-temperature simulations](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab_1K/README.md) · `Energias Superficiales`, C4:F8 |
+| Eq. 6 and Table 7 | Surface energies before and after relaxation | [Four slab models](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Surfaces/README.md) · `Energias Superficiales`, column M |
+| Fig. 5 and Table 8 | Atom heights and spacing near the (100) surface | [TiC and TiN layers](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Surfaces/100%20Atomic%20Surface%20Analisis/README.md) · `SupAnalys` |
+
+I used Python to read the LAMMPS logs. I examined the surfaces by hand in
+OVITO and combined the measurements in Excel. The [research data guide](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/research-data.md)
+walks through the calculations cell by cell.
+
+## Choose a composition
+
+In TiCₓN₁₋ₓ, `x` is the fraction of carbon among the carbon and nitrogen atoms.
+At `x = 0.5`, for example, there are as many carbon atoms as nitrogen atoms.
+I use the same letters A–E for all five compositions throughout the repository.
+
+| Case and material | x | Bulk at 300 K | Bulk at 1 K | Stiffness |
+| --- | --- | --- | --- | --- |
+| A · TiC | 1 | [300 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab/A-Ti%28C1.0%2CN0.0%29/README.md) | [1 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab_1K/A-Ti%28C1.0%2CN0.0%29/README.md) | [Elastic](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Elastic/A-Ti%28C1.0%2CN0.0%29/README.md) |
+| B · TiC₀.₇₅N₀.₂₅ | 0.75 | [300 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab/B-Ti%28C0.75%2CN0.25%29/README.md) | [1 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab_1K/B-Ti%28C0.75%2CN0.25%29/README.md) | [Elastic](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Elastic/B-Ti%28C0.75%2CN0.25%29/README.md) |
+| C · TiC₀.₅N₀.₅ | 0.5 | [300 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab/C-Ti%28C0.5%2CN0.5%29/README.md) | [1 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab_1K/C-Ti%28C0.5%2CN0.5%29/README.md) | [Elastic](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Elastic/C-Ti%28C0.5%2CN0.5%29/README.md) |
+| D · TiC₀.₂₅N₀.₇₅ | 0.25 | [300 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab/D-Ti%28C0.25%2CN0.75%29/README.md) | [1 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab_1K/D-Ti%28C0.25%2CN0.75%29/README.md) | [Elastic](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Elastic/D-Ti%28C0.25%2CN0.75%29/README.md) |
+| E · TiN | 0 | [300 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab/E-Ti%28C0.0%2CN1.0%29/README.md) | [1 K](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Temp_Stab_1K/E-Ti%28C0.0%2CN1.0%29/README.md) | [Elastic](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Elastic/E-Ti%28C0.0%2CN1.0%29/README.md) |
+
+For [surface simulations](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/Surfaces/README.md), choose both a composition and a crystal face.
+I calculated stiffness separately by stretching and shearing a crystal after
+minimizing its energy. The temperatures above refer to the bulk simulations.
+
+## Use the potential in LAMMPS
+
+Download both **[TiCN.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/TiCN.meam)**
+and **[library.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/library.meam)**.
+Keep them together in your run folder. The potential tells LAMMPS how atoms
+interact. I use the second nearest neighbor modified embedded atom method
+(2NN MEAM).
+
+These lines belong in a LAMMPS input file. Set the units before reading the
+structure and the pair settings after reading it.
+
+```text
+units metal
+# Read the structure here, as in the run guide.
+pair_style meam
+pair_coeff * * library.meam Ti C N TiCN.meam Ti C N
+```
+
+The first `Ti C N` sets the order of elements in the potential. The second
+maps atom types 1, 2 and 3 to Ti, C and N. My archived inputs use `meam/c`.
+See the [run guide](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/reproduction.md#before-you-start) for version details.
+
+## Explore the repository
+
+- [Guides](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/docs/README.md) cover setup, analysis commands and new simulations.
+- [Python source](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/src/README.md) shows how I selected the readings and calculated each quantity.
+- [Original scripts and file records](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/provenance/README.md) let you trace the data and calculations.
+- [Tests](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/tests/README.md) and the [GitHub workflow](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/.github/workflows/README.md) show how I check the analysis.
+
+## Cite the paper
+
+A. Araya-Barr, G. García, I. Arias-Camacho, C. Espinoza, Byeong-Joo Lee and
+E. Ramos-Moore. [Second nearest neighbor modified embedded atom method interatomic potentials for TiCₓN₁₋ₓ ternary systems](https://doi.org/10.1016/j.commatsci.2023.112615).
+*Computational Materials Science* **231** (2024), 112615.
+
+If you use this work, please cite the paper. I include [citation metadata](https://github.com/Alrrick/TiCN-2NN-MEAM/blob/main/CITATION.cff)
+for reference managers. I kept the credits in adapted files. I have yet to
+choose a reuse license. The publisher PDF, large trajectories and compiled
+LAMMPS programs stay outside Git.

@@ -1,7 +1,7 @@
 # Choose what to analyze with Python
 
 I use `ticn-analyze` in a terminal to choose the input, the readings to
-include and where to save the result. Complete the [README setup](../README.md)
+include and where to save the result. Complete the [Python setup](getting-started.md)
 first. Start in the repository root with your Python environment active.
 
 | Your goal | Command |
@@ -18,7 +18,7 @@ options for a bulk run.
 
 ## Choose rows from one bulk log
 
-I use the TiC log from the README here. If you already ran that example,
+I use the TiC log from the tutorial here. If you already ran that example,
 this command saves a second copy under a different name.
 
 ```bash
@@ -42,8 +42,7 @@ The lattice calculation is `(volume / number_of_cells) ** (1/3)` per sample,
 followed by the mean and sample standard deviation (SD), a measure of spread. `--geometry cubic-bulk` declares
 that you checked that the crystal has cubic cells and fills the box. Volume alone cannot verify
 that declaration. Slabs are rejected because their volume includes vacuum.
-Energy is total potential energy in eV, not energy per atom or formation energy.
-SDs describe sample spread, not uncertainty of the mean.
+I report the total potential energy of the box in eV. Each SD describes the spread of the selected readings.
 
 ## Analyze layer exports
 
@@ -94,7 +93,7 @@ MPLBACKEND=Agg ticn-analyze legacy 'Surfaces/1k (100) Real' \
   --kind surface-100 --output runs/legacy-100
 ```
 
-Select the case explicitly:
+Choose the `--kind` value that matches your folder.
 
 | Kind | Dataset | Initial thermo blocks |
 | --- | --- | --- |
@@ -157,16 +156,14 @@ MPLBACKEND=Agg python -m unittest discover -s tests -v
 python -m pip wheel --no-deps --wheel-dir dist .
 ```
 
-All package modules are checked with strict mypy; external plotting/SciPy modules
-without usable stubs are allowed missing imports. Tests use temporary output
+I use mypy in strict mode for the package. I allow missing type information for Matplotlib and SciPy. Tests use temporary output
 locations and do not rerun simulations or modify archived results. The CI workflow
 runs the same checks on Python 3.10 and 3.12. Keep both archive regression tests
-and independent numerical tests: matching historical output alone can preserve a
-historical mistake.
+and independent numerical tests. I use the first group to check reproducibility and the second to check the arithmetic.
 
 JSON reports contain input SHA-256 hashes, paths, analysis settings, package and
 Python versions, and NumPy/SciPy/Matplotlib versions. Surface-energy inputs are
-provided as CLI values and recorded in settings rather than as source files.
+values you enter on the command line. I record them in the report settings.
 
 ## Save the workbook comparison
 
@@ -178,5 +175,7 @@ python -m ticn_analysis.workbook 'Tablitas de datos_3.xlsx' > runs/workbook-audi
 This saves a new copy of the [224-cell report](../provenance/workbook-audit.json).
 The shell replaces any report with the same name in `runs/`. The command
 reads the values saved in Excel and leaves the workbook unchanged.
-My [research data guide](archive-audit.md) explains the fields and walks
+My [research data guide](research-data.md) explains the fields and walks
 through the calculations for TiC.
+
+[All guides](README.md) · [Repository guide](../README.md)

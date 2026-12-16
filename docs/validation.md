@@ -1,7 +1,7 @@
 # Check your Python results
 
 I use these tests to check that Python reads the files correctly and
-repeats the saved calculations. Follow the [README setup](../README.md)
+repeats the saved calculations. Follow the [Python setup](getting-started.md)
 and run this command from the repository root with the environment active.
 
 ```bash
@@ -33,11 +33,11 @@ mypy
 | Layer positions | All eight TiC/TiN layers match the corrected source script's six reported quantities. |
 | Workbook calculations | I check the values, cell addresses, source files and comparison results for all 224 entries in the [saved report](../provenance/workbook-audit.json). |
 | Elastic evidence | Four properties for each of 14 saved runs and 20 workbook averages are compared. |
-| Source integrity | Every public source file matches its migration-manifest hash; ignored files were separately verified locally before source deletion. |
+| Source integrity | I compare each public file in the inventory with its original SHA-256 checksum. |
 | Potential consistency | All 35 case copies agree with both corrected root potential files. |
-| LAMMPS inputs | Referenced structures and include/jump targets exist; bulk temperature declarations match their dataset. |
+| LAMMPS inputs | Referenced structures and include/jump targets exist. Bulk temperature declarations match their dataset. |
 | Log completeness | All 30 primary thermo logs parse completely and contain a final wall-time marker. |
-| CLI behavior | Both bulk temperatures and surface-specific block counts work; incompatible archive kind/temperature labels are rejected. |
+| CLI behavior | Both bulk temperatures and surface-specific block counts work. The program checks that the selected case matches the folder. |
 | Independent calculations | Hand-calculated means, sample SDs, rippling, surface energies, and translation invariance. |
 | Malformed inputs | Synthetic truncated/empty logs, invalid values/species, geometry and sampling bounds. |
 
@@ -47,7 +47,7 @@ call and kept the original inputs and workbook intact. The files ending
 in `.py.txt` preserve those scripts. I record the comparisons and file
 checksums in `provenance/reference-generation.json`.
 
-I use the [research data guide](archive-audit.md) to trace individual results
+I use the [research data guide](research-data.md) to trace individual results
 to the workbook. The tests repeat the analysis of saved files. GitHub runs
 them and builds the Python package on Python 3.10 and 3.12.
 
@@ -59,5 +59,7 @@ git ls-files '*.anim' '**/lmp_mpi' '**/restart.equil'
 ```
 
 The first command should identify the ignored local trajectory. The second should
-print nothing. `.gitignore` affects new additions; it does not untrack files that
+print nothing. `.gitignore` affects new additions. It does not untrack files that
 were already committed.
+
+[All guides](README.md) · [Repository guide](../README.md)

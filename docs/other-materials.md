@@ -4,7 +4,7 @@ I share these workflows as a starting point for new research. You can reuse the
 steps for building a crystal, running a simulation, and measuring its response.
 The potential settings themselves are specific to Ti–C–N.
 
-I recommend first running the [README example](../README.md), then copying one
+I recommend first running the [first plot](getting-started.md), then copying one
 case into a new folder under `runs/`. Keep your changes there so you can compare
 them with my original files.
 
@@ -19,7 +19,7 @@ between elements. Record where the files came from and which version you use.
 If you are developing a new potential, you will also need fitting data and
 independent tests. My original fitting program is not included here.
 
-When I change a model, I check these settings together:
+When I change a model, I check these settings together.
 
 | Setting or file | What must match |
 | --- | --- |
@@ -39,7 +39,7 @@ That lets someone else create the same starting structure.
 
 I recommend testing more than one box size before relying on a result. If a larger box changes
 the answer a lot, the smaller box is not yet large enough for that measurement.
-This is a **convergence check**: vary a numerical setting until the result changes
+For a **convergence check**, vary a numerical setting until the result changes
 little enough for your research goal.
 
 My bulk analysis assumes 512 cubic cells. Only use
@@ -78,10 +78,10 @@ form a table called the **elastic tensor**, which describes the response in
 different directions.
 
 My scripts report cubic averages and use `B = (C11 + 2*C12)/3`. A crystal with
-another symmetry can need different formulas. Also check mechanical stability:
-the structure must resist the small shape changes you are measuring.
+another symmetry can need different formulas. To check mechanical stability,
+verify that the structure resists the small shape changes you are measuring.
 For stiffness at a nonzero temperature, use a method that includes thermal
-motion; my static calculation does not do that.
+motion. I used static calculations for Table 6.
 
 ## 5. Build and test the surface
 
@@ -93,8 +93,8 @@ that the result is stable.
 Check whether the two faces are equivalent and whether the slab has the intended
 element ratio. Unequal or polar faces may need extra reference-energy choices.
 Match the bulk reference to the slab and explain how you calculate surface energy.
-Control pressure only in directions where changing the box makes physical sense;
-shrinking the vacuum gap changes the system you meant to study.
+Control pressure only in directions where changing the box makes physical sense.
+Shrinking the vacuum gap changes the system you meant to study.
 
 For layer rippling, export atom types and positions along the direction normal
 to the surface. Record the layer definitions and simulation times. My layer analysis
@@ -117,3 +117,5 @@ If trajectories are too large for Git, put them in a data archive and link to
 them. A **checksum**, such as SHA-256, helps readers check that their downloaded
 file matches yours. Finally, try your instructions in a fresh copy of the
 repository. That is the best way to find missing steps before someone else does.
+
+[All guides](README.md) · [Repository guide](../README.md)

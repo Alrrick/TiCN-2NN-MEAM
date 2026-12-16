@@ -1,202 +1,92 @@
-# Learn to simulate titanium carbonitride
+# 2NN MEAM interatomic potential for TiCₓN₁₋ₓ
 
-I studied how the size of a titanium carbonitride crystal cell changes as
-carbon replaces nitrogen. In this guide, I’ll show you how to make a plot
-from five saved simulations and read the trend yourself.
+[![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.commatsci.2023.112615-blue)](https://doi.org/10.1016/j.commatsci.2023.112615)
+[![Python analysis](https://github.com/Alrrick/TiCN-2NN-MEAM/actions/workflows/python.yml/badge.svg)](https://github.com/Alrrick/TiCN-2NN-MEAM/actions/workflows/python.yml)
 
-Titanium carbonitride contains titanium (Ti), carbon (C), and nitrogen (N).
-I write its composition as **TiCₓN₁₋ₓ**. The number `x` tells you how much of the
-carbon/nitrogen part is carbon. For example, `x = 1` gives TiC, `x = 0` gives
-TiN, and `x = 0.5` gives equal amounts of carbon and nitrogen.
+I developed this potential with my coauthors to study how replacing nitrogen
+with carbon changes the size, stiffness and surfaces of titanium carbonitride
+crystals. Here I share the model, the LAMMPS simulations and the data behind
+[our paper](https://doi.org/10.1016/j.commatsci.2023.112615).
 
-I use **LAMMPS** to simulate atoms and **Python** to read the results and draw
-plots. The potential is the mathematical model that tells LAMMPS how the atoms
-interact. My model uses **2NN MEAM**, short for *second nearest neighbor modified
-embedded atom method*.
+**[Download the results workbook](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/Tablitas%20de%20datos_3.xlsx)** ·
+**[Make your first plot](docs/getting-started.md)** ·
+**[Run a simulation](docs/reproduction.md)** ·
+**[Adapt the method to another material](docs/other-materials.md)**
 
-## Make your first plot
+## Find a result from the paper
 
-I suggest starting with the saved data. You can make a plot without running a
-new atom simulation or installing LAMMPS.
+Open the [Excel workbook](Tablitas%20de%20datos_3.xlsx) in Excel or LibreOffice Calc.
+I kept the original worksheet names so you can find each calculation.
 
-You need Git and Python 3.10 or newer, including Python's `venv` and `pip` tools. The commands
-below use a **Bash terminal** on Linux, macOS, or Windows through WSL. A terminal
-is a window where you type commands. Run each line in order in the same terminal.
+| In the paper | What I measured or used | Files and worksheet |
+| --- | --- | --- |
+| Tables 1–3 | Parameters for the interactions between atoms | [Element library](library.meam) and [potential](TiCN.meam) |
+| Table 4 | Formation energies used to adjust the C–N interaction | [C–N dimer and defects in diamond](docs/research-data.md#find-the-cn-reference-calculations) · `bulk a 300k`, I70, J96 and J110 |
+| Fig. 1, Table 5 and Fig. 2 | Crystal structures and lattice parameter at 300 K | [Bulk simulations](Temp_Stab/README.md) · `bulk a 300k`, O4:S8 |
+| Table 5 and Fig. 3 | Formation enthalpy at 300 K | [Bulk energies and elemental references](docs/research-data.md#follow-one-bulk-result) · `bulk a 300k`, D3:D5 and column I |
+| Table 6 and Fig. 4 | Elastic constants and bulk modulus | [Elastic simulations](Elastic/README.md) · `Datos Elásticos`, columns D–G and J |
+| Section 4.3 | Bulk crystal at 1 K for the surface study | [Low-temperature simulations](Temp_Stab_1K/README.md) · `Energias Superficiales`, C4:F8 |
+| Eq. 6 and Table 7 | Surface energies before and after relaxation | [Four slab models](Surfaces/README.md) · `Energias Superficiales`, column M |
+| Fig. 5 and Table 8 | Atom heights and spacing near the (100) surface | [TiC and TiN layers](Surfaces/100%20Atomic%20Surface%20Analisis/README.md) · `SupAnalys` |
 
-### 1. Download the repository
+I used Python to read the LAMMPS logs. I examined the surfaces by hand in
+OVITO and combined the measurements in Excel. The [research data guide](docs/research-data.md)
+walks through the calculations cell by cell.
 
-```bash
-git clone https://github.com/Alrrick/TiCN-2NN-MEAM.git
-cd TiCN-2NN-MEAM
+## Choose a composition
+
+In TiCₓN₁₋ₓ, `x` is the fraction of carbon among the carbon and nitrogen atoms.
+At `x = 0.5`, for example, there are as many carbon atoms as nitrogen atoms.
+I use the same letters A–E for all five compositions throughout the repository.
+
+| Case and material | x | Bulk at 300 K | Bulk at 1 K | Stiffness |
+| --- | --- | --- | --- | --- |
+| A · TiC | 1 | [300 K](Temp_Stab/A-Ti%28C1.0%2CN0.0%29/README.md) | [1 K](Temp_Stab_1K/A-Ti%28C1.0%2CN0.0%29/README.md) | [Elastic](Elastic/A-Ti%28C1.0%2CN0.0%29/README.md) |
+| B · TiC₀.₇₅N₀.₂₅ | 0.75 | [300 K](Temp_Stab/B-Ti%28C0.75%2CN0.25%29/README.md) | [1 K](Temp_Stab_1K/B-Ti%28C0.75%2CN0.25%29/README.md) | [Elastic](Elastic/B-Ti%28C0.75%2CN0.25%29/README.md) |
+| C · TiC₀.₅N₀.₅ | 0.5 | [300 K](Temp_Stab/C-Ti%28C0.5%2CN0.5%29/README.md) | [1 K](Temp_Stab_1K/C-Ti%28C0.5%2CN0.5%29/README.md) | [Elastic](Elastic/C-Ti%28C0.5%2CN0.5%29/README.md) |
+| D · TiC₀.₂₅N₀.₇₅ | 0.25 | [300 K](Temp_Stab/D-Ti%28C0.25%2CN0.75%29/README.md) | [1 K](Temp_Stab_1K/D-Ti%28C0.25%2CN0.75%29/README.md) | [Elastic](Elastic/D-Ti%28C0.25%2CN0.75%29/README.md) |
+| E · TiN | 0 | [300 K](Temp_Stab/E-Ti%28C0.0%2CN1.0%29/README.md) | [1 K](Temp_Stab_1K/E-Ti%28C0.0%2CN1.0%29/README.md) | [Elastic](Elastic/E-Ti%28C0.0%2CN1.0%29/README.md) |
+
+For [surface simulations](Surfaces/README.md), choose both a composition and a crystal face.
+I calculated stiffness separately by stretching and shearing a crystal after
+minimizing its energy. The temperatures above refer to the bulk simulations.
+
+## Use the potential in LAMMPS
+
+Download both **[TiCN.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/TiCN.meam)**
+and **[library.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/library.meam)**.
+Keep them together in your run folder. The potential tells LAMMPS how atoms
+interact. I use the second nearest neighbor modified embedded atom method
+(2NN MEAM).
+
+These lines belong in a LAMMPS input file. Set the units before reading the
+structure and the pair settings after reading it.
+
+```text
+units metal
+# Read the structure here, as in the run guide.
+pair_style meam
+pair_coeff * * library.meam Ti C N TiCN.meam Ti C N
 ```
 
-`git clone` downloads the files. `cd` changes the folder you are working in.
-I call the folder containing this README the **repository root**.
+The first `Ti C N` sets the order of elements in the potential. The second
+maps atom types 1, 2 and 3 to Ti, C and N. My archived inputs use `meam/c`.
+See the [run guide](docs/reproduction.md#before-you-start) for version details.
 
-### 2. Set up Python
+## Explore the repository
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -c requirements-lock.txt -r requirements.txt
-```
+- [Guides](docs/README.md) cover setup, analysis commands and new simulations.
+- [Python source](src/README.md) shows how I selected the readings and calculated each quantity.
+- [Original scripts and file records](provenance/README.md) let you trace the data and calculations.
+- [Tests](tests/README.md) and the [GitHub workflow](.github/workflows/README.md) show how I check the analysis.
 
-I use a **virtual environment**, named `.venv`, to keep this project's Python
-packages together. The last line installs the local `ticn-analysis` package and its tested
-dependencies: NumPy for calculations, SciPy for optional historical fits, and
-Matplotlib for plots. You need internet access for this step.
+## Cite the paper
 
-### 3. Run the analysis
+A. Araya-Barr, G. García, I. Arias-Camacho, C. Espinoza, Byeong-Joo Lee and
+E. Ramos-Moore. [Second nearest neighbor modified embedded atom method interatomic potentials for TiCₓN₁₋ₓ ternary systems](https://doi.org/10.1016/j.commatsci.2023.112615).
+*Computational Materials Science* **231** (2024), 112615.
 
-```bash
-cd Temp_Stab
-MPLBACKEND=Agg python analyze_stability.py
-```
-
-A log records what happened during a simulation. The script reads the saved logs for five compositions. It prints results and
-creates three files in `Temp_Stab`:
-
-| New file | What you get |
-| --- | --- |
-| `lattice_parameter.png` | A plot of crystal cell size against carbon content |
-| `results.txt` | The values used in the analysis |
-| `provenance.json` | A record of the files, settings and software I used for the calculation |
-
-Open the PNG with an image viewer and the text file with a text editor.
-`MPLBACKEND=Agg` saves the plot without opening a plot window. If your computer
-supports plot windows, you can instead run `python analyze_stability.py`.
-Running this script again replaces these three files.
-
-### 4. Read the output
-
-A crystal has a repeating pattern of atoms. The **lattice parameter**, `a`, is
-the size of the repeating cubic cell. I measure it in ångströms (`Å`), where
-1 Å = 0.0000000001 metres.
-
-| Column in `results.txt` | Meaning |
-| --- | --- |
-| `x` | Carbon fraction, from 0 to 1 |
-| `a` | Average lattice parameter in Å |
-| `err_a` | Spread of the sampled lattice parameters |
-| `en_pot` | Average total potential energy in electronvolts (eV) |
-| `err_en_pot` | Spread of the sampled potential energies |
-
-I kept the original number format: `4,33` means `4.33`. The `err_` columns are
-**standard deviations**, which describe how much the samples vary. They do not
-measure the accuracy of the whole model.
-
-For the saved TiC bulk log at 300 K, you should get `a` close to **4.32617 Å**. This is a
-check that the saved-data analysis works. I explain how I chose the samples in the
-[run guide](docs/reproduction.md).
-
-Look at the two ends of the graph. TiN is on the left and TiC is on the
-right. The points show how the average cell size changes with carbon content.
-The bars show the spread of the samples. The line labelled “Reference” gives
-you a straight line to compare with the points.
-
-## Choose which part of a simulation to study
-
-The first plot repeats my original analysis. It uses early rows from each
-log and leaves out the last 50 ps. For a new study, I use `ticn-analyze`,
-a command that lets me choose which readings to include.
-
-If you followed step 3, return from `Temp_Stab` to the repository root now.
-
-```bash
-cd ..
-```
-
-A log has separate tables for different stages of the run. I call each table
-a **thermo block**. Try selecting the third block from the TiC log.
-
-```bash
-ticn-analyze bulk 'Temp_Stab/A-Ti(C1.0,N0.0)/temp_v1.log' \
-  --block 3 --cells 8 8 8 --geometry cubic-bulk \
-  --start 150 --output runs/bulk-tic.json
-```
-
-This skips the first 150 rows of block 3 and keeps the rest. I chose this
-range to show how the command works. Check that the system has settled
-before using a range for research.
-
-Open `runs/bulk-tic.json` in a text editor. JSON is a text format that pairs
-names with values. Look for `lattice_mean_angstrom` and compare it with
-the TiC point on your plot. The two calculations use different parts of the
-run, so their averages can differ. To repeat the command, choose a new output
-name or add `--overwrite` to replace the previous report.
-
-See the [Python package guide](docs/python-package.md) for bulk, surface, layer,
-and legacy commands, the Python API, and development checks.
-
-## Find my final results and potential files
-
-I recorded my published results in [the Excel workbook](Tablitas%20de%20datos_3.xlsx).
-Open it in Excel or LibreOffice Calc. I used LAMMPS to simulate the crystals,
-Python to analyze the logs, and OVITO to examine the surfaces by hand.
-I combined the measurements and calculations in the workbook.
-
-For the first plot, open `bulk a 300k` and look at cells P4:S8. For stiffness,
-open `Datos Elásticos`. I keep the surface calculations in `Energias Superficiales`
-and the layer measurements in `SupAnalys`.
-
-Use [TiCN.meam](TiCN.meam) and [library.meam](library.meam) together in LAMMPS.
-Each simulation folder also contains a copy of both files.
-
-## Choose your next step
-
-| What you want to do | Where I explain it |
-| --- | --- |
-| Run a new LAMMPS simulation | [Run guide](docs/reproduction.md) |
-| Study stiffness or surfaces | [Run guide](docs/reproduction.md) |
-| Trace a published result to its inputs | [Research data guide](docs/archive-audit.md) |
-| Work with another material | [Guide to other materials](docs/other-materials.md) |
-| Check the Python analysis | [Validation guide](docs/validation.md) |
-
-## Find your way around the files
-
-| Folder or file | What I keep there |
-| --- | --- |
-| `Temp_Stab/` | Bulk crystal simulations at 300 K and the first-plot example |
-| `Temp_Stab_1K/` | Separate bulk crystal simulations at 1 K |
-| `Elastic/` | Calculations of how the crystal responds to stretching and shear |
-| `Surfaces/1k (100) Real/` | Slabs with a (100) surface |
-| `Surfaces/1k (110)/` | Slabs with a (110) surface |
-| `Surfaces/1k (111) Ti/` | (111) slabs with titanium on the outer surface |
-| `Surfaces/1k (111) X/` | (111) slabs with carbon or nitrogen on the outer surface |
-| `Surfaces/100 Atomic Surface Analisis/` | Positions of atoms in surface layers |
-
-A **slab** is a thin piece of crystal with empty space around it. The numbers
-(100), (110), and (111) describe different ways to cut a crystal surface.
-In these files, `X` means carbon, nitrogen, or a mixture of both.
-
-I label the five composition folders A–E: A has `x = 1`, B has `0.75`, C has
-`0.5`, D has `0.25`, and E has `0`. Atom types are **1 = Ti, 2 = C, 3 = N**.
-I kept the original folder names because the simulation inputs refer to them.
-
-## If something goes wrong
-
-| Message or problem | What to try |
-| --- | --- |
-| `python3: command not found` | Install Python 3.10 or newer, then open a new terminal. |
-| `No module named venv` or an `ensurepip` error | Install your system's Python venv support, then repeat step 2. |
-| `No module named numpy`, `scipy`, or `matplotlib` | Activate `.venv` and repeat the package-install command from the root. |
-| `No such file or directory` | Check your current folder with `pwd`. Run the first analysis from `Temp_Stab`. |
-| No plot window appears | With `MPLBACKEND=Agg`, open the saved PNG yourself. |
-| `incomplete thermo block` | Check that your simulation finished writing the log. |
-
-When you open a new terminal, return to the repository root and run
-`source .venv/bin/activate` before using the Python scripts.
-
-## Cite the research
-
-If you use this work, please cite my paper with G. García, I. Arias-Camacho,
-C. Espinoza, Byeong-Joo Lee, and E. Ramos-Moore:
-
-A. Araya-Barr et al., **Second nearest neighbor modified embedded atom method
-interatomic potentials for TiCₓN₁₋ₓ ternary systems**, *Computational Materials
-Science* 231 (2024), 112615.
-[Read the paper through its DOI](https://doi.org/10.1016/j.commatsci.2023.112615).
-
-I exclude the publisher PDF, large atom trajectories, and compiled LAMMPS
-programs from Git. I have not selected a reuse license yet. I keep the original
-credits in files adapted from other work.
+If you use this work, please cite the paper. I include [citation metadata](CITATION.cff)
+for reference managers. I kept the credits in adapted files. I have yet to
+choose a reuse license. The publisher PDF, large trajectories and compiled
+LAMMPS programs stay outside Git.
