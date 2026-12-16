@@ -1,7 +1,9 @@
 # Elastic properties of E · TiN
 
-I measured how the crystal resists changes in size and shape at `x = 0`.
+I calculated the stiffness of the cubic B1 crystal at `x = 0`.
 The bulk modulus is **294.994 GPa**, or **2.950** in the units of Table 6.
+The three elastic constants are C11 = 579.816 GPa, C12 = 152.584 GPa
+and C44 = 188.253 GPa.
 
 | Input | Settings | Atoms | Saved output | Bulk modulus (GPa) |
 | --- | --- | --- | --- | --- |

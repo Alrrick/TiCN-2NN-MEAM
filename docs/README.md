@@ -1,12 +1,17 @@
-# Guides for the TiCₓN₁₋ₓ study
+# Using the Ti–C–N potential and checking the paper’s results
 
-If you have the paper open, start with the [research data guide](research-data.md).
-If you want to try the code, [make your first plot](getting-started.md) from
-the saved 300 K simulations. All you need for that example is Git and Python.
+I use the same [2NN MEAM parameters](../README.md#use-the-potential-in-lammps)
+for TiC, TiN and the mixtures in between. To try the model in LAMMPS,
+start with the [300 K TiC simulation](reproduction.md#run-a-bulk-tic-simulation-at-300-k).
+
+If you have the paper open, use the [research data guide](research-data.md)
+to trace a table entry back to its inputs. To explore the saved results
+with Git and Python, [plot the lattice parameter](getting-started.md)
+for the five compositions in Fig. 2.
 
 | Goal | Guide |
 | --- | --- |
-| Install Python packages and plot crystal size | [Getting started](getting-started.md) |
+| Install Python packages and plot the lattice parameter | [Getting started](getting-started.md) |
 | Trace a published value to a log or worksheet | [Research data](research-data.md) |
 | Run LAMMPS, examine a surface in OVITO or calculate stiffness | [Simulation and analysis steps](reproduction.md) |
 | Select rows, calculate surface energy or call Python functions | [Python commands and examples](python-package.md) |

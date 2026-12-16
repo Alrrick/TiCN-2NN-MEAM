@@ -1,9 +1,16 @@
-# Atomic layers at the (100) surface
+# Rippling and layer spacing on TiC and TiN (100)
 
-I examined the surface in OVITO and exported the atom heights for four
-layers in TiC and TiN. In Fig. 5, X represents C in TiC and N in TiN.
-The difference between the mean heights of Ti and X within a single layer
-is called **rippling**. Table 8 also compares distances between layers.
+In Fig. 5, X stands for carbon in TiC and nitrogen in TiN. I examined the
+(100) surfaces by hand in OVITO and exported the heights of Ti and X atoms
+in the first four layers. I used those heights for two calculations in Table 8.
+
+- **Rippling** is the absolute difference between the mean heights of Ti
+  and X in the same layer. For both TiC and TiN, the first layer rippled
+  more than the second.
+- **Layer spacing** measures the distance between atoms in different
+  layers along the direction perpendicular to the surface. For TiC, the
+  distance from carbon in layer 1 to titanium in layer 2 was 15.2% larger
+  than the bulk spacing. [Follow the calculation in Excel](../../docs/research-data.md#measure-the-spacing-between-two-layers).
 
 | Material | Coordinates and means | Saved results | Worksheet |
 | --- | --- | --- | --- |

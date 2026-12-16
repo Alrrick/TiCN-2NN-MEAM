@@ -1,8 +1,9 @@
 # Plot the lattice parameter of titanium carbonitride at 300 K
 
-I studied how the size of a titanium carbonitride crystal cell changes as
-carbon replaces nitrogen. In this guide, I’ll show you how to make a plot
-from five saved simulations and read the trend yourself.
+One way we tested the Ti–C–N potential was to calculate the side length
+of a repeating crystal cell at 300 K. I’ll show you how to plot this
+length, called the **lattice parameter**, for the five compositions
+in Fig. 2 of [our paper](https://doi.org/10.1016/j.commatsci.2023.112615).
 
 Titanium carbonitride contains titanium (Ti), carbon (C), and nitrogen (N).
 I write its composition as **TiCₓN₁₋ₓ**. To find `x`, divide the number of carbon

@@ -1,33 +1,70 @@
-# 2NN MEAM interatomic potential for TiCₓN₁₋ₓ
+# 2NN MEAM potential for titanium carbonitride (TiCₓN₁₋ₓ)
 
 [![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.commatsci.2023.112615-blue)](https://doi.org/10.1016/j.commatsci.2023.112615)
 [![Python analysis](https://github.com/Alrrick/TiCN-2NN-MEAM/actions/workflows/python.yml/badge.svg)](https://github.com/Alrrick/TiCN-2NN-MEAM/actions/workflows/python.yml)
 
-I developed this potential with my coauthors to study how replacing nitrogen
-with carbon changes the size, stiffness and surfaces of titanium carbonitride
-crystals. Here I share the model, the LAMMPS simulations and the data behind
+My coauthors and I developed **a new set of 2NN MEAM parameters for the
+Ti–C–N system**. You can use this potential in molecular dynamics simulations
+of cubic titanium carbonitride, both inside the crystal and at its surfaces.
+The same parameters cover any carbon-to-nitrogen ratio, from titanium
+nitride (TiN) to titanium carbide (TiC).
+
+Here I share the potential files, LAMMPS inputs, Python code and data behind
 [our paper](https://doi.org/10.1016/j.commatsci.2023.112615).
+To use the model, download **[TiCN.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/TiCN.meam)**
+and **[library.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/library.meam)** together.
 
 **[Download the results workbook](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/Tablitas%20de%20datos_3.xlsx)** ·
 **[Make your first plot](docs/getting-started.md)** ·
 **[Run a simulation](docs/reproduction.md)** ·
 **[Adapt the method to another material](docs/other-materials.md)**
 
+## How we developed and tested the potential
+
+An interatomic potential describes how atoms interact. We used the second
+nearest neighbor modified embedded atom method (2NN MEAM). We started with
+[Kim and Lee’s Ti–C and Ti–N potentials](https://doi.org/10.1016/j.actamat.2008.03.027)
+and adjusted them using published values for the size of the repeating
+crystal cell (lattice parameter) and its resistance to compression (bulk modulus).
+
+To describe the C–N interaction, we used density functional theory (DFT)
+to calculate energies from the electronic structure. We refined the fit
+using [formation energies for a C–N pair and two defects in diamond](docs/research-data.md#find-the-cn-reference-calculations).
+We also accounted for how a third atom affects the interaction between
+two neighbours.
+
+We tested the same parameters at **five compositions** in the cubic B1
+structure, the arrangement of atoms found in rock salt. Our calculated
+lattice parameters and elastic properties agreed with published
+measurements and first-principles calculations. For example, at 300 K we
+obtained a lattice parameter of **4.326 Å for TiC**, within the experimental
+range of 4.325–4.3274 Å in Table 5. The earlier Ti–C potential gave 4.420 Å.
+
+We calculated the formation enthalpy of each composition and the surface
+energies of the (100), (110) and (111) faces. On TiC and TiN (100), we
+also measured **rippling**, the difference in mean height between titanium
+atoms and their carbon or nitrogen neighbours in the same layer.
+
+These results support using the potential to interpret experiments on
+bulk crystals and their surfaces. We also proposed using it in future
+studies of thermal properties at room temperature and above.
+
 ## Find a result from the paper
 
 Open the [Excel workbook](Tablitas%20de%20datos_3.xlsx) in Excel or LibreOffice Calc.
 I kept the original worksheet names so you can find each calculation.
 
-| In the paper | What I measured or used | Files and worksheet |
+| In the paper | What we calculated or used | Files and worksheet |
 | --- | --- | --- |
-| Tables 1–3 | Parameters for the interactions between atoms | [Element library](library.meam) and [potential](TiCN.meam) |
+| Table 1 | Parameters for Ti, C and N | [Element library](library.meam) and [element settings](TiCN.meam) |
+| Tables 2–3 | Interactions between pairs of elements and screening by a third atom | [Potential parameters](TiCN.meam) |
 | Table 4 | Formation energies used to adjust the C–N interaction | [C–N dimer and defects in diamond](docs/research-data.md#find-the-cn-reference-calculations) · `bulk a 300k`, I70, J96 and J110 |
 | Fig. 1, Table 5 and Fig. 2 | Crystal structures and lattice parameter at 300 K | [Bulk simulations](Temp_Stab/README.md) · `bulk a 300k`, O4:S8 |
 | Table 5 and Fig. 3 | Formation enthalpy at 300 K | [Bulk energies and elemental references](docs/research-data.md#follow-one-bulk-result) · `bulk a 300k`, D3:D5 and column I |
 | Table 6 and Fig. 4 | Elastic constants and bulk modulus | [Elastic simulations](Elastic/README.md) · `Datos Elásticos`, columns D–G and J |
 | Section 4.3 | Bulk crystal at 1 K for the surface study | [Low-temperature simulations](Temp_Stab_1K/README.md) · `Energias Superficiales`, C4:F8 |
-| Eq. 6 and Table 7 | Surface energies before and after relaxation | [Four slab models](Surfaces/README.md) · `Energias Superficiales`, column M |
-| Fig. 5 and Table 8 | Atom heights and spacing near the (100) surface | [TiC and TiN layers](Surfaces/100%20Atomic%20Surface%20Analisis/README.md) · `SupAnalys` |
+| Eq. 6 and Table 7 | Surface energies before and after relaxation | [Three crystal faces and two (111) terminations](Surfaces/README.md) · `Energias Superficiales`, column M |
+| Fig. 5 and Table 8 | Rippling and layer spacing on TiC and TiN (100) | [TiC and TiN layers](Surfaces/100%20Atomic%20Surface%20Analisis/README.md) · `SupAnalys` |
 
 I used Python to read the LAMMPS logs. I examined the surfaces by hand in
 OVITO and combined the measurements in Excel. The [research data guide](docs/research-data.md)
@@ -37,7 +74,9 @@ walks through the calculations cell by cell.
 
 In TiCₓN₁₋ₓ, `x` is the fraction of carbon among the carbon and nitrogen atoms.
 At `x = 0.5`, for example, there are as many carbon atoms as nitrogen atoms.
-I use the same letters A–E for all five compositions throughout the repository.
+For the three mixed compositions, we started with TiC and replaced randomly
+chosen carbon atoms with nitrogen. I use the same letters A–E throughout
+the repository.
 
 | Case and material | x | Bulk at 300 K | Bulk at 1 K | Stiffness |
 | --- | --- | --- | --- | --- |
@@ -53,11 +92,9 @@ minimizing its energy. The temperatures above refer to the bulk simulations.
 
 ## Use the potential in LAMMPS
 
-Download both **[TiCN.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/TiCN.meam)**
-and **[library.meam](https://raw.githubusercontent.com/Alrrick/TiCN-2NN-MEAM/main/library.meam)**.
-Keep them together in your run folder. The potential tells LAMMPS how atoms
-interact. I use the second nearest neighbor modified embedded atom method
-(2NN MEAM).
+Keep [library.meam](library.meam) and [TiCN.meam](TiCN.meam)
+in the same run folder. The library describes the individual elements.
+The potential file specifies how they interact in the Ti–C–N system.
 
 These lines belong in a LAMMPS input file. Set the units before reading the
 structure and the pair settings after reading it.
@@ -76,7 +113,7 @@ See the [run guide](docs/reproduction.md#before-you-start) for version details.
 ## Explore the repository
 
 - [Guides](docs/README.md) cover setup, analysis commands and new simulations.
-- [Python source](src/README.md) shows how I selected the readings and calculated each quantity.
+- [Python source](src/README.md) shows how I read the logs and analyzed the atomic coordinates.
 - [Original scripts and file records](provenance/README.md) let you trace the data and calculations.
 - [Tests](tests/README.md) and the [GitHub workflow](.github/workflows/README.md) show how I check the analysis.
 

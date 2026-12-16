@@ -1,10 +1,14 @@
-# (111) X slabs
+# Energy of the carbon- or nitrogen-terminated (111) surface
 
-The outer layer contains C, N or both. I call these atoms X. Compare this face with the Ti end of the (111) crystal.
+I use X for the atoms in the outermost layer. X is carbon in TiC,
+nitrogen in TiN and a mixture of both in the three intermediate cases.
+For TiC, Table 7 gives **2.340 J/m²** for the relaxed C termination and
+**6.280 J/m²** for the [relaxed Ti termination](../1k%20%28111%29%20Ti/README.md).
 
-I minimized each slab, heated it from 1 to 50 K over 20 picoseconds,
-cooled it to 1 K over 20 picoseconds and held it at 1 K for 5 picoseconds.
-I controlled pressure along x and y and kept the vacuum gap along z.
+The archived LAMMPS inputs first minimize the energy of each slab.
+They then heat it from 1 to 50 K over 20 picoseconds, cool it to 1 K
+over 20 picoseconds and hold it at 1 K for 5 picoseconds. I controlled
+pressure along x and y and left space for vacuum along z.
 
 ## Read Table 7
 
@@ -20,10 +24,11 @@ The [surface guide](../README.md) explains how I used OVITO and Excel.
 | [D · TiC₀.₂₅N₀.₇₅](D-Ti%28C0.25%2CN0.75%29/README.md) | 0.25 | [Log](D-Ti%28C0.25%2CN0.75%29/temp_v1.log) | 8.247 | 4.350 | M87:M88 |
 | [E · TiN](E-Ti%28C0.0%2CN1.0%29/README.md) | 0 | [Log](E-Ti%28C0.0%2CN1.0%29/temp_v1.log) | 5.227 | 5.098 | M90:M91 |
 
-The slab box includes vacuum. Its plotted length tracks the box size.
-For the surface energy I use the area of one face and the bulk reference in Excel.
+I calculated the surface energies in Excel using the area of one face
+and the bulk energy per atom. The Python script plots a length calculated
+from the entire box volume, including the vacuum.
 
-## Recreate my plot
+## Plot the simulation box size
 
 First [set up Python](../../docs/getting-started.md), then run this command from the repository root.
 

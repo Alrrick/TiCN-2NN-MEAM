@@ -1,9 +1,10 @@
 # A · TiC in bulk at 1 K
 
-I simulated 4,096 atoms at 1 K and 0 bar. The crystal contains 2,048 Ti,
-2,048 C and 0 N atoms (`x = 1`). Its 512 cubic cells fill the box.
+I modeled the cubic B1 structure with 4,096 atoms.
+The archived input targets 1 K and 0 bar.
+The crystal contains 2,048 Ti, 2,048 C and 0 N atoms (`x = 1`). Its 512 cubic cells fill the box.
 
-The [saved analysis](../Resultados.txt) gives a mean cell length of **4.32201 Å**
+The [saved analysis](../Resultados.txt) gives a mean lattice parameter of **4.32201 Å**
 and a total potential energy of **-28261.873 eV**. To find the bulk entries
 in the [workbook](../../Tablitas%20de%20datos_3.xlsx), open `Energias Superficiales`, C4:F4.
 For the surface calculations in Section 4.3, I recorded the bulk reference

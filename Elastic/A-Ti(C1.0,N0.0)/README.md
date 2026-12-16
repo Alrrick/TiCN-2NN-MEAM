@@ -1,7 +1,9 @@
 # Elastic properties of A · TiC
 
-I measured how the crystal resists changes in size and shape at `x = 1`.
+I calculated the stiffness of the cubic B1 crystal at `x = 1`.
 The bulk modulus is **258.996 GPa**, or **2.590** in the units of Table 6.
+The three elastic constants are C11 = 533.459 GPa, C12 = 121.765 GPa
+and C44 = 165.178 GPa.
 
 | Input | Settings | Atoms | Saved output | Bulk modulus (GPa) |
 | --- | --- | --- | --- | --- |

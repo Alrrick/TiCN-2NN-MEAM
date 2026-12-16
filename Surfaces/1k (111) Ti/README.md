@@ -1,10 +1,14 @@
-# (111) Ti slabs
+# Energy of the titanium-terminated (111) surface
 
-Ti atoms form the outer layer. Compare this slab with the (111) slab that ends in C or N to isolate the effect of the exposed species.
+I exposed titanium atoms on the (111) face. Compare these results with
+the [C or N termination](../1k%20%28111%29%20X/README.md) at the same
+composition. For TiN, Table 7 gives **2.204 J/m²** for the relaxed Ti
+termination and **5.098 J/m²** for the relaxed N termination.
 
-I minimized each slab, heated it from 1 to 50 K over 20 picoseconds,
-cooled it to 1 K over 20 picoseconds and held it at 1 K for 5 picoseconds.
-I controlled pressure along x and y and kept the vacuum gap along z.
+The archived LAMMPS inputs first minimize the energy of each slab.
+They then heat it from 1 to 50 K over 20 picoseconds, cool it to 1 K
+over 20 picoseconds and hold it at 1 K for 5 picoseconds. I controlled
+pressure along x and y and left space for vacuum along z.
 
 ## Read Table 7
 
@@ -20,10 +24,11 @@ The [surface guide](../README.md) explains how I used OVITO and Excel.
 | [D · TiC₀.₂₅N₀.₇₅](D-Ti%28C0.25%2CN0.75%29/README.md) | 0.25 | [Log](D-Ti%28C0.25%2CN0.75%29/temp_v1.log) | 7.495 | 2.786 | M66:M67 |
 | [E · TiN](E-Ti%28C0.0%2CN1.0%29/README.md) | 0 | [Log](E-Ti%28C0.0%2CN1.0%29/temp_v1.log) | 2.634 | 2.204 | M69:M70 |
 
-The slab box includes vacuum. Its plotted length tracks the box size.
-For the surface energy I use the area of one face and the bulk reference in Excel.
+I calculated the surface energies in Excel using the area of one face
+and the bulk energy per atom. The Python script plots a length calculated
+from the entire box volume, including the vacuum.
 
-## Recreate my plot
+## Plot the simulation box size
 
 First [set up Python](../../docs/getting-started.md), then run this command from the repository root.
 

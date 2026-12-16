@@ -6,7 +6,7 @@ In each folder, A through E run from pure TiC to pure TiN.
 
 | What I studied | Where to find the data | Where to look in Excel |
 | --- | --- | --- |
-| Crystal size and energy at 300 K | [Bulk logs and results](../Temp_Stab/) | `bulk a 300k`, P4:S8 |
+| Lattice parameter and total potential energy at 300 K | [Bulk logs and results](../Temp_Stab/) | `bulk a 300k`, P4:S8 |
 | Bulk crystal at 1 K | [Low-temperature runs](../Temp_Stab_1K/) | `Energias Superficiales`, C4:F8 holds the bulk values recorded for the surface study |
 | Resistance to compression and shear | [Elastic simulations](../Elastic/) | `Datos Elásticos`, columns D–G for individual runs and J for averages divided by 100 |
 | Energy of exposed crystal faces | [Slab simulations](../Surfaces/) | `Energias Superficiales`, columns C, F, J, L and M |

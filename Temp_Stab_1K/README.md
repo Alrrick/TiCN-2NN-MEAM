@@ -1,8 +1,14 @@
-# Bulk at 1 K
+# Bulk crystals at 1 K for the surface study
 
-I repeated the crystal in all three directions to model its interior.
-Each simulation starts with 8 × 8 × 8 cubic cells. After minimizing the
-energy, I ran two stages of 50 picoseconds each at 1 K and 0 bar.
+I simulated the interior of each B1 crystal at 1 K to compare it with
+a [slab of the same composition](../Surfaces/README.md). In Section 4.3,
+I calculated the energy cost of exposing a crystal face. Equation 6 uses
+the energy **per atom in the bulk** and the **total energy of the slab**.
+
+These runs use 8 × 8 × 8 cubic cells with periodic boundaries in all
+three directions. Each archived input minimizes the energy and runs two
+stages of 50 picoseconds each at 1 K with a pressure target of 0 bar.
+For Table 5 and Figs. 2–3, use the [300 K simulations](../Temp_Stab/README.md).
 
 ## Compare the five compositions
 
@@ -11,7 +17,7 @@ from the volume of the box. The energy covers all 4,096 atoms. The numbers
 below come from the saved logs. The cell addresses refer to
 `Energias Superficiales` in the [workbook](../Tablitas%20de%20datos_3.xlsx).
 
-| Case | x | LAMMPS | a (Å) | Energy (eV) | Cells |
+| Case | x | LAMMPS | a (Å) | Potential energy (eV) | Cells |
 | --- | --- | --- | --- | --- | --- |
 | [A · TiC](A-Ti%28C1.0%2CN0.0%29/README.md) | 1 | [Log](A-Ti%28C1.0%2CN0.0%29/temp_v1.log) | 4.32201 | -28261.873 | C4:F4 |
 | [B · TiC₀.₇₅N₀.₂₅](B-Ti%28C0.75%2CN0.25%29/README.md) | 0.75 | [Log](B-Ti%28C0.75%2CN0.25%29/temp_v1.log) | 4.30056 | -27898.364 | C5:F5 |
@@ -19,8 +25,9 @@ below come from the saved logs. The cell addresses refer to
 | [D · TiC₀.₂₅N₀.₇₅](D-Ti%28C0.25%2CN0.75%29/README.md) | 0.25 | [Log](D-Ti%28C0.25%2CN0.75%29/temp_v1.log) | 4.26097 | -27335.696 | C7:F7 |
 | [E · TiN](E-Ti%28C0.0%2CN1.0%29/README.md) | 0 | [Log](E-Ti%28C0.0%2CN1.0%29/temp_v1.log) | 4.23383 | -27094.511 | C8:F8 |
 
-For Section 4.3, I compared the crystal interior with [slabs](../Surfaces/README.md).
-Use the reference recorded for each slab in the workbook to follow Eq. 6.
+For Table 7, use the bulk reference in column C of each slab’s calculation.
+The [TiC (100) example](../docs/research-data.md#follow-one-surface-result)
+shows how I used that value to find the surface energy in J/m².
 
 ## Recreate my plot
 
