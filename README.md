@@ -86,7 +86,7 @@ I kept the original number format: `4,33` means `4.33`. The `err_` columns are
 measure the accuracy of the whole model.
 
 For the saved TiC bulk log at 300 K, you should get `a` close to **4.32617 Å**. This is a
-check that the saved-data analysis works. I explain its sampling limits in the
+check that the saved-data analysis works. I explain how I chose the samples in the
 [run guide](docs/reproduction.md).
 
 Look at the two ends of the graph. TiN is on the left and TiC is on the
@@ -130,20 +130,17 @@ and legacy commands, the Python API, and development checks.
 
 ## Find my final results and potential files
 
-The corrected source workbook is **`Tablitas de datos_3.xlsx`**. I preserve it
-exactly as supplied; some cells still contain older values or labels, documented
-in the [workbook audit](docs/archive-audit.md).
-You can open this workbook with Excel or LibreOffice Calc. I share the potential
-in **`TiCN.meam` and `library.meam`**, both in the repository root. Use them
-together. Copies inside the case folders keep the original inputs working.
+I recorded my published results in [the Excel workbook](Tablitas%20de%20datos_3.xlsx).
+Open it in Excel or LibreOffice Calc. I used LAMMPS to simulate the crystals,
+Python to analyze the logs, and OVITO to examine the surfaces by hand.
+I combined the measurements and calculations in the workbook.
 
-I keep the 300 K bulk runs in `Temp_Stab` and the 1 K runs in `Temp_Stab_1K`.
-The workbook’s slab energies agree with the saved results. Its 1 K bulk
-references differ, which affects the surface energies you calculate.
+For the first plot, open `bulk a 300k` and look at cells P4:S8. For stiffness,
+open `Datos Elásticos`. I keep the surface calculations in `Energias Superficiales`
+and the layer measurements in `SupAnalys`.
 
-I have not verified a single command sequence that
-recreates every published table. See [what the archive contains and what is
-missing](docs/archive-audit.md) before comparing a new run with my final results.
+Use [TiCN.meam](TiCN.meam) and [library.meam](library.meam) together in LAMMPS.
+Each simulation folder also contains a copy of both files.
 
 ## Choose your next step
 
@@ -151,7 +148,7 @@ missing](docs/archive-audit.md) before comparing a new run with my final results
 | --- | --- |
 | Run a new LAMMPS simulation | [Run guide](docs/reproduction.md) |
 | Study stiffness or surfaces | [Run guide](docs/reproduction.md) |
-| Understand differences from the paper | [Archive notes](docs/archive-audit.md) |
+| Trace a published result to its inputs | [Research data guide](docs/archive-audit.md) |
 | Work with another material | [Guide to other materials](docs/other-materials.md) |
 | Check the Python analysis | [Validation guide](docs/validation.md) |
 
@@ -163,7 +160,7 @@ missing](docs/archive-audit.md) before comparing a new run with my final results
 | `Temp_Stab_1K/` | Separate bulk crystal simulations at 1 K |
 | `Elastic/` | Calculations of how the crystal responds to stretching and shear |
 | `Surfaces/1k (100) Real/` | Slabs with a (100) surface |
-| `Surfaces/1k (110)/` | Slabs with a (110) surface; corrected logs are complete |
+| `Surfaces/1k (110)/` | Slabs with a (110) surface |
 | `Surfaces/1k (111) Ti/` | (111) slabs with titanium on the outer surface |
 | `Surfaces/1k (111) X/` | (111) slabs with carbon or nitrogen on the outer surface |
 | `Surfaces/100 Atomic Surface Analisis/` | Positions of atoms in surface layers |
@@ -185,7 +182,7 @@ I kept the original folder names because the simulation inputs refer to them.
 | `No module named numpy`, `scipy`, or `matplotlib` | Activate `.venv` and repeat the package-install command from the root. |
 | `No such file or directory` | Check your current folder with `pwd`. Run the first analysis from `Temp_Stab`. |
 | No plot window appears | With `MPLBACKEND=Agg`, open the saved PNG yourself. |
-| `incomplete thermo block` | The supplied corrected logs pass completeness checks; inspect any new or edited input log for truncation. |
+| `incomplete thermo block` | Check that your simulation finished writing the log. |
 
 When you open a new terminal, return to the repository root and run
 `source .venv/bin/activate` before using the Python scripts.

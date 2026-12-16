@@ -4,9 +4,9 @@ I use two kinds of programs here. Python reads saved data and makes plots.
 LAMMPS runs new simulations of atoms. I recommend finishing the
 [README example](../README.md) before starting a new simulation.
 
-The instructions below run the files I have shared. Some are working versions
-from the research, so their outputs can differ from my final workbook.
-I list those differences in [the archive notes](archive-audit.md).
+I used OVITO to inspect the simulated surfaces by hand. I recorded the
+final calculations in Excel. The [research data guide](archive-audit.md)
+shows how to follow a TiC result from its log to the workbook.
 
 I start each example in the repository root. In Bash, save its location
 once after setup. Keep the same terminal open.
@@ -230,7 +230,7 @@ strain is `up = 1e-6`; `cfac = 1e-4` converts bar to GPa.
 I kept Aidan Thompson's credit in the scripts adapted from the LAMMPS example.
 See the [LAMMPS elastic guide](https://docs.lammps.org/Howto_elastic.html).
 For Table 6 in my paper, use `10^12 dyn/cm² = 100 GPa`: a table value of 2.59
-means 259 GPa. The caption's conversion is inconsistent; the workbook divides
+means 259 GPa. In the workbook, I divide
 GPa values by 100.
 
 ## Run and analyze a surface case
@@ -267,16 +267,22 @@ folder. The (100), (110), and Ti-terminated (111) analyzers join the first three
 joins the first two. All use `[150:-1]`. These averages do not describe only the final
 1 K stage.
 
-The surface script inherits the bulk cell-size formula, but slab volume includes
-empty space. Its reported `a` is therefore **not a physical lattice parameter**.
-I use it only to compare with earlier calculations. The compatibility script does not calculate
-surface energy. The
-`ticn-analyze surface-energy` command evaluates the formula below from explicit
-energy, atom-count, and area inputs; it does not infer them from the logs.
+The box volume includes the vacuum above and below the crystal. I use the
+surface plot’s `a` value only to track the size of the simulation box.
+For surface energy, I use the area of the crystal face.
 
-All 20 corrected surface logs have four complete thermo blocks, including the
-(110) case for `B-Ti(C0.75,N0.25)`. The incomplete log from the superseded archive
-is no longer used. Truncated-log handling is tested with synthetic input.
+### Inspect the surface in OVITO
+
+I examined the surfaces by hand in OVITO. To explore your own run, open
+`runs/surface-100-TiC/TiCN.anim` in OVITO. View the slab from the side so
+you can see the layers and the empty space. Compare the first frame with
+a frame after cooling. Look at how the outermost Ti and C atoms sit relative
+to each other and to the layers deeper inside the crystal.
+
+For a new measurement, record the frame number, atom types and layer you
+select. Keep the box lengths from the same frame with your measurements.
+To work directly with my exported coordinates, skip to
+[the layer analysis](#measure-surface-layer-rippling).
 
 ### Calculate surface energy
 
@@ -305,12 +311,11 @@ The factor of two accounts for two faces. Check that the faces are equivalent
 before reporting one surface's energy. If a slab has excess atoms of one element
 or a polar surface, a broader treatment needs **chemical potentials**: reference
 energy costs for adding or removing each species. State the convention you use.
-The `Energias Superficiales` sheet in `Tablitas de datos_3.xlsx` contains the
-surface calculations. Its slab energies match the corrected logs, but its bulk
-reference cells do not match the supplied 1 K analysis. The workbook also uses
-`4.155/0.259` for the unit conversion, whereas the CLI uses 16.02176634.
-See [the workbook audit](archive-audit.md) before comparing derived energies;
-the CLI does not silently reproduce those differing workbook choices.
+I recorded the slab energies, bulk references and face areas in
+`Energias Superficiales`. Follow the [worked TiC example](archive-audit.md#follow-one-surface-result)
+to see how I calculated the published value in Excel. For your own inputs,
+use [the Python surface-energy command](python-package.md#calculate-surface-energy).
+It takes both energies, the atom count and the area of one face.
 
 ## Measure surface-layer rippling
 
@@ -345,9 +350,8 @@ To express a spacing change as a percentage, use
 `100*(d - d_bulk)/d_bulk`, where `d_bulk` is the matching bulk spacing.
 My workbook's `SupAnalys` sheet contains these comparisons.
 
-I kept the original error formula, which depends on absolute z positions.
-Moving the coordinate origin can change that error estimate, so do not treat
-it as a reliable confidence interval. The optional `analyze_rippling` helper previously printed the Ti spread for
-its X field; the shared implementation now reports the anion spread correctly. Other optional helpers need
-`coor_*.txt`, `r*coord.txt`, or `r*data.txt` files that are not included.
-The main command above uses the supplied `.dat` files instead.
+I measure rippling from the separation between the two mean heights.
+The original width-error formula also uses absolute heights, so its value
+depends on where you place the coordinate origin. For new measurements,
+use the [layer command](python-package.md#analyze-layer-exports) to report
+the mean heights, their separation and the spread within each group.

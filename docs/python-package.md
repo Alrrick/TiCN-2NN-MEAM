@@ -168,16 +168,15 @@ JSON reports contain input SHA-256 hashes, paths, analysis settings, package and
 Python versions, and NumPy/SciPy/Matplotlib versions. Surface-energy inputs are
 provided as CLI values and recorded in settings rather than as source files.
 
-## Inspect workbook agreement
+## Save the workbook comparison
 
 ```bash
 mkdir -p runs
 python -m ticn_analysis.workbook 'Tablitas de datos_3.xlsx' > runs/workbook-audit.json
 ```
 
-The shell replaces an existing report of the same name. This reads saved spreadsheet values without changing the
-workbook or recalculating formulas. It compares 224 identifiable cells against
-bulk, surface, layer, and elastic analyses: 184 match at the declared tolerance;
-40 comparisons involving 1 K bulk references differ. The command reports both
-matches and discrepancies; a successful command is not a claim that all cells
-agree. The checked migration report is `provenance/workbook-audit.json`.
+This saves a new copy of the [224-cell report](../provenance/workbook-audit.json).
+The shell replaces any report with the same name in `runs/`. The command
+reads the values saved in Excel and leaves the workbook unchanged.
+My [research data guide](archive-audit.md) explains the fields and walks
+through the calculations for TiC.

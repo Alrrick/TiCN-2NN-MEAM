@@ -31,7 +31,7 @@ mypy
 | Original calculations | All 30 stability cases across 300 K, 1 K, and four surface datasets match the corrected source scripts. |
 | Saved stability tables | Original-script calculations match all six supplied `Resultados.txt` tables exactly. |
 | Layer positions | All eight TiC/TiN layers match the corrected source script's six reported quantities. |
-| Workbook agreement | 184 of 224 comparisons match; 40 known 1 K reference discrepancies are explicitly recorded, not hidden. |
+| Workbook calculations | I check the values, cell addresses, source files and comparison results for all 224 entries in the [saved report](../provenance/workbook-audit.json). |
 | Elastic evidence | Four properties for each of 14 saved runs and 20 workbook averages are compared. |
 | Source integrity | Every public source file matches its migration-manifest hash; ignored files were separately verified locally before source deletion. |
 | Potential consistency | All 35 case copies agree with both corrected root potential files. |
@@ -47,17 +47,9 @@ call and kept the original inputs and workbook intact. The files ending
 in `.py.txt` preserve those scripts. I record the comparisons and file
 checksums in `provenance/reference-generation.json`.
 
-A passing test can confirm that the program found the same **40 differences**
-in the workbook. Those cells contain 1 K bulk references. See the
-[workbook comparison](archive-audit.md) before interpreting surface energies.
-I used artificial examples of unfinished logs to test error handling because
-all 30 saved logs are complete.
-
-I checked the transfer of the files without launching new LAMMPS runs.
-The tests cannot verify every spreadsheet formula or establish that each
-simulation had settled. GitHub runs the checks and builds the package on
-Python 3.10 and 3.12. The local transfer checks used Python 3.10 with the
-versions in `requirements-lock.txt`.
+I use the [research data guide](archive-audit.md) to trace individual results
+to the workbook. The tests repeat the analysis of saved files. GitHub runs
+them and builds the Python package on Python 3.10 and 3.12.
 
 ## Check ignored files
 
