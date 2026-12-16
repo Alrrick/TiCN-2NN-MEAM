@@ -1,24 +1,23 @@
 # Surface energies and rippling in cubic TiCₓN₁₋ₓ
 
-I tested the Ti–C–N potential at exposed crystal faces, where atoms have
-fewer neighbours than they do inside the crystal. I modeled each face
-with a thin slab of crystal separated from its periodic copies by vacuum.
-As the atoms move to lower their energy, the surface **relaxes**.
+Atoms at a crystal surface have fewer neighbours than atoms in the
+interior. As the atoms shift to lower their energy, the surface
+**relaxes**. Each simulation represents a crystal face with a thin slab
+separated from its periodic copies by vacuum.
 
-For **Table 7**, I calculated the energy per unit area before and after
-relaxation for five compositions. For example, the relaxed TiC (100)
-surface has an energy of **3.100 J/m²**, compared with **4.066 J/m²**
-for TiC (110).
+**Table 7** gives the energy per unit area before and after relaxation
+for five compositions. For example, the relaxed TiC (100) surface has an
+energy of **3.100 J/m²**, compared with **4.066 J/m²** for TiC (110).
 
-For **Fig. 5 and Table 8**, I examined the [atomic layers of TiC and TiN (100)](100%20Atomic%20Surface%20Analisis/README.md)
-in OVITO. The titanium atoms and their carbon or nitrogen neighbours
-settle at different heights. I measured this difference, called **rippling**,
-and the spacing between layers.
+**Fig. 5 and Table 8** describe the [atomic layers of TiC and TiN (100)](100%20Atomic%20Surface%20Analisis/README.md).
+The analysis tracks both the spacing between layers and the difference
+in mean height between titanium atoms and their carbon or nitrogen
+neighbours within one layer. This height difference is called **rippling**.
 
 ## Choose a slab
 
 The numbers (100), (110) and (111) describe three ways to cut the
-crystal. For (111), I studied two **terminations**, or choices of atoms
+crystal. The (111) simulations cover two **terminations**, or choices of atoms
 in the outermost layer. Ti means titanium. X means carbon, nitrogen or both.
 
 Select a column heading to see all five compositions. Select a number to
@@ -35,12 +34,14 @@ energy in J/m²** from Table 7.
 
 ## Follow the surface energy calculation
 
-I examined the slabs by hand in OVITO. In the [workbook](../Tablitas%20de%20datos_3.xlsx), open
-`Energias Superficiales`. Column F contains the slab energy, C the reference
-energy per bulk atom and J the area of one face. I subtracted the energy
-of the same number of bulk atoms and divided by the area of both faces
-(Eq. 6). Column M gives the energy in J/m². Table 7 lists the relaxed
-value first and the unrelaxed value in parentheses.
+The researchers inspected the slabs by hand in OVITO. The [workbook](../Tablitas%20de%20datos_3.xlsx)
+contains the energy calculations in `Energias Superficiales`. Column F gives
+the slab energy, C the reference energy per bulk atom and J the area of one face.
+
+Equation 6 subtracts the energy of the same number of bulk atoms from the
+slab energy and divides the difference by the total area of both faces.
+Column M gives the result in J/m². Table 7 lists the relaxed value first
+and the unrelaxed value in parentheses.
 
 - [Trace the TiC (100) calculation](../docs/research-data.md#follow-one-surface-result) to cell M16.
 - [Inspect the 1 K bulk simulations](../Temp_Stab_1K/README.md) for the crystal interior.

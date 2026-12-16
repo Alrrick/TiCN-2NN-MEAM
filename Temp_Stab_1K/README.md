@@ -1,9 +1,9 @@
 # Bulk crystals at 1 K for the surface study
 
-I simulated the interior of each B1 crystal at 1 K to compare it with
-a [slab of the same composition](../Surfaces/README.md). In Section 4.3,
-I calculated the energy cost of exposing a crystal face. Equation 6 uses
-the energy **per atom in the bulk** and the **total energy of the slab**.
+The 1 K simulations provide a view of each B1 crystal’s interior for
+comparison with a [slab of the same composition](../Surfaces/README.md).
+Section 4.3 describes the energy cost of exposing a crystal face. Equation 6
+uses the **energy per atom in the bulk** and the **total energy of the slab**.
 
 These runs use 8 × 8 × 8 cubic cells with periodic boundaries in all
 three directions. Each archived input minimizes the energy and runs two
@@ -12,8 +12,8 @@ For Table 5 and Figs. 2–3, use the [300 K simulations](../Temp_Stab/README.md)
 
 ## Compare the five compositions
 
-I calculated the lattice parameter `a`, the side length of one cubic cell,
-from the volume of the box. The energy covers all 4,096 atoms. The numbers
+The script calculates the lattice parameter `a`, the side length of one
+cubic cell, from the box volume. The energy covers all 4,096 atoms. The numbers
 below come from the saved logs. The cell addresses refer to
 `Energias Superficiales` in the [workbook](../Tablitas%20de%20datos_3.xlsx).
 
@@ -27,9 +27,9 @@ below come from the saved logs. The cell addresses refer to
 
 For Table 7, use the bulk reference in column C of each slab’s calculation.
 The [TiC (100) example](../docs/research-data.md#follow-one-surface-result)
-shows how I used that value to find the surface energy in J/m².
+shows how the workbook uses that value to calculate surface energy in J/m².
 
-## Recreate my plot
+## Recreate the lattice parameter plot
 
 First [set up Python](../docs/getting-started.md), then run this command from the repository root.
 
@@ -39,10 +39,10 @@ MPLBACKEND=Agg ticn-analyze legacy 'Temp_Stab_1K' \
 ```
 
 Open `runs/plot-bulk-1k/lattice_parameter.png`. The same folder holds
-`results.txt` and `provenance.json`. Compare them with my [saved table](Resultados.txt)
+`results.txt` and `provenance.json`. Compare the results with the [saved table](Resultados.txt)
 and [original plot](param_red.png). The table uses a decimal comma.
 
-My [analysis script](analyze_stability.py) joins the first 2 tables
+The [analysis script](analyze_stability.py) joins the first 2 tables
 in each log, starting with energy minimization. It skips the first 150
 rows and the last row of that combined table. The final 50 ps stage falls
 outside this selection. The [Python guide](../docs/python-package.md#reproduce-historical-analysis) explains the settings.

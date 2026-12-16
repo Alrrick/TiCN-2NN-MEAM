@@ -1,6 +1,6 @@
 # TiN (100) · Layer z2
 
-I measured the height of each Ti and N atom along the z axis.
+The files record the height of each Ti and N atom along the z axis.
 Open [z2_400.dat](z2_400.dat) for an example. After two header lines,
 the first column gives the atom type (1 for Ti, 3 for N) and the
 second gives the height in ångströms (Å).
@@ -15,7 +15,7 @@ ticn-analyze layers 'Surfaces/100 Atomic Surface Analisis/TiN' \
 ```
 
 The numbers identify files. The command stops before [z2_451.dat](z2_451.dat).
-I pooled the readings by atom type and took the absolute difference
+The script groups readings by atom type and takes the absolute difference
 between the two mean heights.
 
 | Quantity | Height (Å) | `SupAnalys` cell |
@@ -25,6 +25,6 @@ between the two mean heights.
 | Rippling | 0.03416 | C34 |
 
 Compare the report with the [workbook](../../../../Tablitas%20de%20datos_3.xlsx) or the [saved text report](../../TiNresult.txt).
-I calculated rippling before rounding the means shown here.
+The calculation uses the full precision of both means before rounding.
 
 [All TiN layers](../README.md) · [Repository guide](../../../../README.md)

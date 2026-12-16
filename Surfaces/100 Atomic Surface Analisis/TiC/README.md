@@ -1,6 +1,6 @@
 # Heights of Ti and C atoms on TiC (100)
 
-I grouped atoms by layer and type. Each row gives the two mean heights and
+The table groups atoms by layer and type. Each row gives the two mean heights and
 their absolute difference, or rippling, in ångströms (Å). Select a layer
 to see the coordinate files and the command for that layer.
 
